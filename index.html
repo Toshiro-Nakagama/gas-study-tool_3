@@ -2,12 +2,12 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>ツール③「高圧ガス販売主任者学習」</title>
   <style>
-    /* =====================================================================
-       シリーズ共通ライトテーマ（外部CSS非依存・iOS WebView/PC完全対応）
-       ===================================================================== */
+    /* ==========================================================================
+       ベーススタイル & 統一ライトテーマ（iOS WebView / スマホ / PC 完全対応）
+       ========================================================================== */
     * {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
@@ -18,288 +18,108 @@
       padding: 0;
       background-color: #f8fafc;
       color: #0f172a;
-      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
-      font-size: 16px;
-      line-height: 1.6;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", Meiryo, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
       overflow-x: hidden;
     }
 
-    /* ヘッダー */
+    /* ==========================================================================
+       ヘッダー（ツール②と同じ青グラデーション ＋ 生成日時 ＋ トップへ戻るリンク）
+       ========================================================================== */
     .app-header {
-      background-color: #ffffff;
-      border-bottom: 1px solid #e2e8f0;
-      padding: 14px 16px;
+      background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 55%, #3b82f6 100%);
+      color: #ffffff;
       position: sticky;
       top: 0;
       z-index: 100;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+      box-shadow: 0 2px 8px rgba(29, 78, 216, 0.22);
     }
 
     .header-inner {
       max-width: 960px;
       margin: 0 auto;
+      padding: 10px 16px 0 16px;
+    }
+
+    .top-nav-strip {
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
       justify-content: space-between;
-      gap: 12px;
-    }
-
-    .header-left {
-      flex: 1 1 280px;
-      min-width: 0;
-    }
-
-    .header-badge {
-      display: inline-block;
-      background-color: #eff6ff;
-      color: #2563eb;
-      border: 1px solid #bfdbfe;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 9px;
-      border-radius: 999px;
-      margin-bottom: 5px;
-      letter-spacing: 0.02em;
-    }
-
-    .header-title-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      gap: 10px;
-    }
-
-    .header-title {
-      margin: 0;
-      font-size: 21px;
-      font-weight: 800;
-      color: #0f172a;
-      line-height: 1.3;
-      letter-spacing: -0.01em;
-    }
-
-    .header-timestamp {
-      font-size: 13px;
-      font-weight: 500;
-      color: #94a3b8;
-      white-space: nowrap;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .btn-copy-url {
-      background-color: #2563eb;
-      color: #ffffff;
-      border: none;
-      border-radius: 8px;
-      padding: 9px 14px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      box-shadow: 0 1px 2px rgba(37, 99, 235, 0.25);
-      transition: background-color 0.15s ease, transform 0.1s ease;
-    }
-
-    .btn-copy-url:hover {
-      background-color: #1d4ed8;
-    }
-
-    .btn-copy-url:active {
-      transform: scale(0.98);
-    }
-
-    /* ナビゲーションタブ */
-    .nav-bar {
-      background-color: #ffffff;
-      border-bottom: 1px solid #e2e8f0;
-      position: sticky;
-      top: 72px;
-      z-index: 90;
-    }
-
-    .nav-inner {
-      max-width: 960px;
-      margin: 0 auto;
-      display: flex;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      padding: 8px 12px;
-      gap: 6px;
-    }
-
-    .nav-tab {
-      flex: 1 0 auto;
-      background-color: #f1f5f9;
-      color: #475569;
-      border: 1px solid #e2e8f0;
-      border-radius: 8px;
-      padding: 8px 13px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      text-align: center;
-      white-space: nowrap;
-      transition: all 0.15s ease;
-    }
-
-    .nav-tab:hover {
-      background-color: #e2e8f0;
-      color: #0f172a;
-    }
-
-    .nav-tab.active {
-      background-color: #2563eb;
-      color: #ffffff;
-      border-color: #2563eb;
-      box-shadow: 0 1px 3px rgba(37, 99, 235, 0.25);
-    }
-
-    /* メインコンテナ */
-    .main-container {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 18px 14px 40px;
-    }
-
-    .tab-section {
-      display: none;
-    }
-
-    .tab-section.active {
-      display: block;
-    }
-
-    /* セクション見出し */
-    .section-heading {
-      margin: 0 0 14px;
-      font-size: 18px;
-      font-weight: 800;
-      color: #0f172a;
-      display: flex;
       align-items: center;
       gap: 8px;
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+      flex-wrap: wrap;
     }
 
-    .section-heading::before {
-      content: "";
-      display: inline-block;
-      width: 5px;
-      height: 20px;
-      background-color: #2563eb;
-      border-radius: 3px;
-    }
-
-    /* カード共通 */
-    .card {
-      background-color: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      padding: 16px;
-      margin-bottom: 16px;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
-    }
-
-    .card-title {
-      margin: 0 0 12px;
-      font-size: 16px;
-      font-weight: 700;
-      color: #0f172a;
-      border-left: 4px solid #2563eb;
-      padding-left: 10px;
-    }
-
-    /* 4カードKPIグリッド */
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
-    @media (min-width: 700px) {
-      .kpi-grid {
-        grid-template-columns: repeat(4, 1fr);
-      }
-    }
-
-    .kpi-card {
-      background-color: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      padding: 14px 12px;
-      text-align: center;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+    .header-top-row {
       display: flex;
-      flex-direction: column;
-      justify-content: center;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
-    .kpi-label {
-      font-size: 12px;
+    .title-group {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      flex: 1;
+      min-width: 220px;
+    }
+
+    /* メインタイトル（19px / 700 / #ffffff） */
+    .main-title {
+      margin: 0;
+      font-size: 19px;
       font-weight: 700;
-      color: #475569;
-      margin-bottom: 6px;
+      color: #ffffff;
+      line-height: 1.3;
     }
 
-    .kpi-value {
-      font-size: 26px;
-      font-weight: 800;
-      color: #2563eb;
-      line-height: 1.15;
+    /* ツール名の右側の生成日時（13px / rgba(255,255,255,0.8)） */
+    .generated-at {
+      font-size: 13px;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.8);
+      white-space: nowrap;
+      letter-spacing: 0.01em;
     }
 
-    .kpi-value.green {
-      color: #059669;
-    }
-
-    .kpi-value.orange {
-      color: #d97706;
-    }
-
-    .kpi-sub {
+    .sub-caption {
       font-size: 12px;
-      color: #475569;
-      margin-top: 6px;
-      font-weight: 600;
+      color: rgba(255, 255, 255, 0.9);
+      margin: 4px 0 8px 0;
     }
 
-    .kpi-last-study {
-      font-size: 11px;
-      color: #64748b;
-      margin-top: 5px;
-      font-weight: 600;
-      font-variant-numeric: tabular-nums;
-    }
-
-    /* ボタン共通 */
+    /* ボタンスタイル */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      border: none;
+      gap: 5px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 600;
       border-radius: 8px;
-      padding: 11px 16px;
-      font-size: 14px;
-      font-weight: 700;
+      border: 1px solid #cbd5e1;
+      background-color: #ffffff;
+      color: #1e293b;
       cursor: pointer;
-      text-align: center;
-      transition: background-color 0.15s ease, transform 0.1s ease;
+      text-decoration: none;
+      transition: background-color 0.15s, border-color 0.15s, transform 0.05s;
+      min-height: 34px;
     }
 
     .btn:active {
       transform: scale(0.98);
     }
 
-    .btn-block {
-      width: 100%;
-    }
-
     .btn-primary {
       background-color: #2563eb;
+      border-color: #2563eb;
       color: #ffffff;
     }
 
@@ -307,520 +127,453 @@
       background-color: #1d4ed8;
     }
 
-    .btn-success {
-      background-color: #059669;
-      color: #ffffff;
-    }
-
-    .btn-success:hover {
-      background-color: #047857;
-    }
-
-    .btn-warning {
-      background-color: #d97706;
-      color: #ffffff;
-    }
-
-    .btn-warning:hover {
-      background-color: #b45309;
-    }
-
-    .btn-danger {
-      background-color: #dc2626;
-      color: #ffffff;
-    }
-
-    .btn-danger:hover {
-      background-color: #b91c1c;
-    }
-
-    .btn-outline {
+    /* ヘッダー内 白ピル／カードボタン（#1d4ed8 テキスト） */
+    .btn-header-top-back {
       background-color: #ffffff;
-      color: #0f172a;
-      border: 1.5px solid #cbd5e1;
+      border-color: #ffffff;
+      color: #1d4ed8;
+      border-radius: 999px;
+      font-weight: 700;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.15);
     }
 
-    .btn-outline:hover {
+    .btn-header-top-back:hover {
+      background-color: #eff6ff;
+    }
+
+    /* ヘッダー内 半透明ガラス白ボタン */
+    .btn-header-glass {
+      background-color: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+      backdrop-filter: blur(4px);
+    }
+
+    .btn-header-glass:hover {
+      background-color: rgba(255, 255, 255, 0.26);
+    }
+
+    .btn-top-back {
+      background-color: #1d4ed8;
+      border-color: #1d4ed8;
+      color: #ffffff;
+    }
+
+    .btn-top-back:hover {
+      background-color: #1e40af;
+    }
+
+    .btn-emerald {
+      background-color: #059669;
+      border-color: #059669;
+      color: #ffffff;
+    }
+
+    .btn-amber {
+      background-color: #fef3c7;
+      border-color: #f59e0b;
+      color: #92400e;
+    }
+
+    .btn-ghost {
       background-color: #f1f5f9;
+      border-color: #cbd5e1;
+      color: #334155;
     }
 
     .btn-sm {
-      padding: 7px 12px;
+      padding: 5px 10px;
       font-size: 12px;
+      min-height: 30px;
     }
 
-    .quick-actions {
+    /* 青ヘッダー用タブバー */
+    .tab-bar {
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      margin-top: 2px;
+    }
+
+    .tab-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      padding: 10px 13px;
+      font-size: 13px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.78);
+      background: transparent;
+      border: none;
+      border-bottom: 3px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.15s, border-color 0.15s;
+    }
+
+    .tab-btn:hover {
+      color: #ffffff;
+    }
+
+    .tab-btn.active {
+      color: #ffffff;
+      border-bottom-color: #ffffff;
+    }
+
+    /* ==========================================================================
+       メインコンテナ & セクションカード
+       ========================================================================== */
+    .main-container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px 16px 88px 16px;
+    }
+
+    .section-card {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    /* ==========================================================================
+       4列KPIグリッド
+       ========================================================================== */
+    .kpi-grid {
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: repeat(4, 1fr);
       gap: 10px;
+      margin-bottom: 16px;
     }
 
-    @media (min-width: 640px) {
-      .quick-actions {
+    @media (max-width: 720px) {
+      .kpi-grid {
         grid-template-columns: repeat(2, 1fr);
       }
     }
 
-    /* 単元別進捗バーカード */
-    .unit-row {
+    .kpi-card {
+      background-color: #ffffff;
       border: 1px solid #e2e8f0;
-      border-radius: 10px;
-      padding: 14px;
-      margin-bottom: 12px;
-      background-color: #f8fafc;
+      border-radius: 12px;
+      padding: 12px 14px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
     }
 
-    .unit-row:last-child {
-      margin-bottom: 0;
-    }
-
-    .unit-row-header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-
-    .unit-name {
-      font-size: 15px;
-      font-weight: 800;
-      color: #0f172a;
-    }
-
-    .unit-metrics {
+    .kpi-label {
       font-size: 12px;
       font-weight: 700;
-      color: #475569;
+      color: #64748b;
+      margin-bottom: 4px;
     }
 
-    .unit-metrics strong {
-      color: #2563eb;
+    .kpi-value {
+      font-size: 22px;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.25;
     }
 
+    .kpi-value.blue { color: #2563eb; }
+    .kpi-value.emerald { color: #059669; }
+    .kpi-value.amber { color: #d97706; }
+
+    .kpi-sub {
+      font-size: 11px;
+      color: #64748b;
+      margin-top: 4px;
+      line-height: 1.35;
+    }
+
+    /* ==========================================================================
+       プログレスバー & 単元グリッド
+       ========================================================================== */
     .progress-track {
       width: 100%;
-      height: 10px;
+      height: 8px;
       background-color: #e2e8f0;
       border-radius: 999px;
       overflow: hidden;
-      margin-bottom: 10px;
     }
 
     .progress-fill {
       height: 100%;
-      background-color: #059669;
+      background-color: #2563eb;
       border-radius: 999px;
       transition: width 0.3s ease;
     }
 
-    .unit-row-footer {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
+    .progress-fill.emerald {
+      background-color: #10b981;
     }
 
-    .unit-desc {
-      font-size: 12px;
-      color: #475569;
-      flex: 1 1 220px;
-    }
-
-    /* フィルターバー */
-    .filter-bar {
-      display: flex;
-      flex-wrap: wrap;
+    .unit-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
       gap: 10px;
-      align-items: center;
-      background-color: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 10px;
-      padding: 12px;
       margin-bottom: 14px;
     }
 
-    .filter-select {
-      flex: 1 1 200px;
-      padding: 8px 10px;
-      border-radius: 8px;
-      border: 1px solid #cbd5e1;
-      background-color: #ffffff;
-      color: #0f172a;
-      font-size: 13px;
-      font-weight: 600;
+    @media (max-width: 760px) {
+      .unit-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
-    .checkbox-wrap {
-      display: inline-flex;
-      align-items: center;
+    .unit-card {
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px;
+      cursor: pointer;
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+
+    .unit-card:hover {
+      border-color: #93c5fd;
+      background-color: #eff6ff;
+    }
+
+    .subtopic-chips {
+      display: flex;
+      flex-wrap: wrap;
       gap: 6px;
-      font-size: 13px;
-      font-weight: 600;
+      margin-top: 8px;
+    }
+
+    .subtopic-chip {
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: #334155;
+      cursor: pointer;
+    }
+
+    .subtopic-chip:hover {
+      border-color: #2563eb;
+      color: #1d4ed8;
+    }
+
+    /* ==========================================================================
+       反復演習モード UI
+       ========================================================================== */
+    .mode-switch-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .mode-pill {
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background-color: #ffffff;
       color: #475569;
       cursor: pointer;
     }
 
-    /* 問題ヘッダーメタ */
-    .q-meta {
+    .mode-pill.active {
+      background-color: #2563eb;
+      border-color: #2563eb;
+      color: #ffffff;
+    }
+
+    .filter-bar {
       display: flex;
       flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 14px;
+    }
+
+    .form-select, .form-input, .form-textarea {
+      padding: 8px 10px;
+      font-size: 13px;
+      color: #0f172a;
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: inherit;
+    }
+
+    .form-input, .form-textarea {
+      width: 100%;
+    }
+
+    .question-box {
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .q-meta {
+      display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
-      padding-bottom: 10px;
+      flex-wrap: wrap;
+      gap: 6px;
       margin-bottom: 10px;
-      border-bottom: 1px solid #e2e8f0;
-    }
-
-    .badge-unit {
-      background-color: #eff6ff;
-      color: #2563eb;
-      border: 1px solid #bfdbfe;
       font-size: 12px;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 6px;
     }
 
-    .q-count {
-      font-size: 13px;
-      font-weight: 700;
-      color: #475569;
-    }
-
-    .badge-status {
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
       font-size: 11px;
       font-weight: 700;
-      padding: 3px 9px;
       border-radius: 999px;
     }
 
-    .st-mastered {
-      background-color: #d1fae5;
-      color: #065f46;
+    .badge-blue {
+      background-color: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
     }
 
-    .st-weak {
-      background-color: #fee2e2;
-      color: #991b1b;
-    }
-
-    .st-learning {
-      background-color: #fef3c7;
-      color: #92400e;
-    }
-
-    .st-new {
+    .badge-slate {
       background-color: #f1f5f9;
       color: #475569;
+      border: 1px solid #cbd5e1;
     }
 
-    .q-subtopic {
-      font-size: 12px;
-      font-weight: 700;
-      color: #475569;
-      margin-bottom: 6px;
+    .badge-mastered {
+      background-color: #ecfdf5;
+      color: #047857;
+      border: 1px solid #a7f3d0;
+    }
+
+    .badge-review {
+      background-color: #fef3c7;
+      color: #b45309;
+      border: 1px solid #fde68a;
     }
 
     .q-text {
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 700;
       color: #0f172a;
-      margin: 0 0 16px;
-      line-height: 1.65;
-    }
-
-    /* 四択選択肢 */
-    .choice-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+      margin: 0 0 14px 0;
+      line-height: 1.6;
     }
 
     .choice-btn {
+      display: block;
       width: 100%;
       text-align: left;
-      background-color: #f8fafc;
-      color: #0f172a;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 10px;
-      padding: 13px 14px;
-      font-size: 14px;
+      padding: 12px 14px;
+      margin-bottom: 8px;
+      font-size: 13px;
       font-weight: 600;
-      line-height: 1.5;
+      color: #1e293b;
+      background-color: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
       cursor: pointer;
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      transition: all 0.15s ease;
+      line-height: 1.5;
     }
 
     .choice-btn:hover:not(:disabled) {
       background-color: #eff6ff;
-      border-color: #2563eb;
-    }
-
-    .choice-btn:disabled {
-      cursor: default;
-    }
-
-    .choice-num {
-      flex: 0 0 24px;
-      height: 24px;
-      border-radius: 50%;
-      background-color: #e2e8f0;
-      color: #0f172a;
-      font-size: 12px;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      margin-top: 1px;
+      border-color: #93c5fd;
     }
 
     .choice-btn.correct {
       background-color: #ecfdf5;
-      border-color: #059669;
-      color: #064e3b;
-    }
-
-    .choice-btn.correct .choice-num {
-      background-color: #059669;
-      color: #ffffff;
+      border-color: #10b981;
+      color: #065f46;
     }
 
     .choice-btn.wrong {
       background-color: #fef2f2;
-      border-color: #dc2626;
-      color: #7f1d1d;
+      border-color: #ef4444;
+      color: #991b1b;
     }
 
-    .choice-btn.wrong .choice-num {
-      background-color: #dc2626;
-      color: #ffffff;
-    }
-
-    /* 一問一答（○×）ボタン */
-    .ox-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-top: 8px;
-    }
-
-    .ox-btn {
-      padding: 18px 12px;
-      border-radius: 10px;
-      border: 2px solid #cbd5e1;
-      background-color: #ffffff;
-      font-size: 20px;
-      font-weight: 800;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-      transition: all 0.15s ease;
-    }
-
-    .ox-btn.maru {
-      color: #059669;
-      border-color: #6ee7b7;
-      background-color: #f0fdf4;
-    }
-
-    .ox-btn.maru:hover:not(:disabled) {
-      background-color: #dcfce7;
-    }
-
-    .ox-btn.batsu {
-      color: #dc2626;
-      border-color: #fca5a5;
-      background-color: #fef2f2;
-    }
-
-    .ox-btn.batsu:hover:not(:disabled) {
-      background-color: #fee2e2;
-    }
-
-    .ox-btn:disabled {
-      opacity: 0.6;
-      cursor: default;
-    }
-
-    /* 解説エリア */
-    .explain-box {
-      margin-top: 16px;
-      padding: 14px;
-      border-radius: 10px;
-      border: 1.5px solid #bfdbfe;
-      background-color: #eff6ff;
-      display: none;
-    }
-
-    .explain-box.show {
-      display: block;
-    }
-
-    .judge-tag {
-      display: inline-block;
-      font-size: 15px;
-      font-weight: 800;
-      padding: 5px 11px;
-      border-radius: 6px;
-      margin-bottom: 8px;
-    }
-
-    .judge-tag.ok {
-      background-color: #059669;
-      color: #ffffff;
-    }
-
-    .judge-tag.ng {
-      background-color: #dc2626;
-      color: #ffffff;
-    }
-
-    .law-badge {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 700;
-      color: #2563eb;
-      background-color: #ffffff;
-      border: 1px solid #bfdbfe;
-      padding: 3px 9px;
-      border-radius: 6px;
-      margin-bottom: 8px;
-    }
-
-    .keypoint-box {
-      background-color: #ffffff;
-      border-left: 4px solid #d97706;
-      padding: 9px 12px;
-      border-radius: 6px;
-      font-size: 13px;
-      color: #0f172a;
-      margin-bottom: 10px;
-    }
-
-    .explain-detail {
-      font-size: 14px;
-      color: #1e293b;
-      margin: 0 0 14px;
-      line-height: 1.65;
-    }
-
-    /* 暗記カード */
-    .flashcard {
-      background-color: #ffffff;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 12px;
-      padding: 18px 16px;
-      min-height: 230px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .flash-back {
-      border-top: 1.5px dashed #cbd5e1;
-      padding-top: 14px;
-      margin-top: 14px;
-      display: none;
-    }
-
-    .flash-back.show {
-      display: block;
-    }
-
-    .flash-answer-head {
-      font-size: 15px;
-      font-weight: 800;
-      color: #059669;
-      margin-bottom: 8px;
-    }
-
-    .flash-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
+    .explanation-box {
       margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background-color: #f1f5f9;
+      border-left: 4px solid #2563eb;
+      font-size: 13px;
+      color: #1e293b;
+      line-height: 1.6;
     }
 
-    /* ログリスト */
-    .log-list {
-      max-height: 360px;
-      overflow-y: auto;
-      border: 1px solid #e2e8f0;
-      border-radius: 8px;
-      background-color: #ffffff;
+    /* ==========================================================================
+       常時表示下部バー（「← トップのダッシュボードへ戻る」リンク）
+       ========================================================================== */
+    .floating-bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background-color: rgba(255, 255, 255, 0.96);
+      border-top: 1px solid #cbd5e1;
+      padding: 8px 16px;
+      z-index: 120;
+      box-shadow: 0 -2px 8px rgba(15, 23, 42, 0.06);
     }
 
-    .log-item {
+    .floating-bottom-inner {
+      max-width: 960px;
+      margin: 0 auto;
       display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 6px;
-      padding: 10px 12px;
-      border-bottom: 1px solid #f1f5f9;
-      font-size: 13px;
+      gap: 8px;
     }
 
-    .log-item:last-child {
-      border-bottom: none;
-    }
-
-    .log-ok {
-      color: #059669;
-      font-weight: 800;
-    }
-
-    .log-ng {
-      color: #dc2626;
-      font-weight: 800;
-    }
-
-    .json-area {
-      width: 100%;
-      height: 110px;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      padding: 10px;
-      font-family: monospace;
-      font-size: 12px;
-      background-color: #f8fafc;
-      color: #0f172a;
-      margin: 8px 0;
-    }
-
-    /* 空状態メッセージ */
-    .empty-box {
-      text-align: center;
-      padding: 28px 16px;
-      color: #475569;
-    }
-
-    /* トースト・モーダル */
+    /* ==========================================================================
+       トースト通知 & モーダル（alert / confirm 不使用）
+       ========================================================================== */
     .toast {
       position: fixed;
-      bottom: 20px;
+      top: 16px;
       left: 50%;
-      transform: translateX(-50%) translateY(80px);
+      transform: translateX(-50%) translateY(-20px);
       background-color: #0f172a;
       color: #ffffff;
-      padding: 11px 18px;
+      padding: 10px 18px;
       border-radius: 999px;
       font-size: 13px;
-      font-weight: 700;
-      z-index: 999;
+      font-weight: 600;
       opacity: 0;
-      transition: all 0.25s ease;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.25);
-      max-width: 92vw;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 999;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.2);
+      max-width: 90vw;
       text-align: center;
     }
 
@@ -829,7 +582,7 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    .modal-overlay {
+    .modal-backdrop {
       position: fixed;
       inset: 0;
       background-color: rgba(15, 23, 42, 0.5);
@@ -837,1930 +590,1790 @@
       align-items: center;
       justify-content: center;
       padding: 16px;
-      z-index: 500;
+      z-index: 300;
     }
 
-    .modal-overlay.show {
+    .modal-backdrop.open {
       display: flex;
     }
 
-    .modal-card {
+    .modal-box {
       background-color: #ffffff;
-      border-radius: 12px;
-      padding: 20px;
-      max-width: 400px;
+      border-radius: 14px;
+      max-width: 480px;
       width: 100%;
-      border: 1px solid #e2e8f0;
+      padding: 18px;
+      border: 1px solid #cbd5e1;
       box-shadow: 0 10px 25px rgba(15, 23, 42, 0.2);
     }
 
-    .modal-title {
-      margin: 0 0 10px;
-      font-size: 17px;
-      font-weight: 800;
-      color: #0f172a;
+    .hidden {
+      display: none !important;
     }
 
-    .modal-body {
-      font-size: 14px;
-      color: #475569;
-      margin-bottom: 16px;
-    }
-
-    .modal-actions {
-      display: flex;
-      gap: 10px;
-      justify-content: flex-end;
-    }
-
-    /* フッター */
-    .app-footer {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 16px 14px 32px;
-      text-align: center;
-      font-size: 12px;
-      color: #64748b;
-      border-top: 1px solid #e2e8f0;
+    .batch-row {
+      border: 1px solid #e2e8f0;
+      background-color: #f8fafc;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
     }
   </style>
 </head>
 <body>
 
-  <!-- ヘッダー -->
+  <!-- トースト通知 -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- 統一ヘッダー（ツール②と同じ青グラデーション） -->
   <header class="app-header">
     <div class="header-inner">
-      <div class="header-left">
-        <span class="header-badge">高圧ガス販売主任者試験｜1. 法令（高圧ガス保安法に係る法令）</span>
-        <div class="header-title-row">
-          <h1 class="header-title">ツール③「高圧ガス販売主任者学習」</h1>
-          <span class="header-timestamp">2026/12/11 04:16:00</span>
+      <!-- 上部ナビゲーション：「← トップのダッシュボードへ戻る」リンク -->
+      <div class="top-nav-strip">
+        <button type="button" class="btn btn-header-top-back btn-sm" id="btn-header-top-back" onclick="navigateToTopDashboard()">
+          ← トップのダッシュボードへ戻る
+        </button>
+        <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+          <span id="top-link-status-badge" style="font-size: 11px; color: rgba(255,255,255,0.88);">戻り先URL: 未設定</span>
+          <button type="button" class="btn btn-header-glass btn-sm" onclick="openTopUrlConfigModal()" title="トップダッシュボードのURLを設定・変更">
+            ⚙️ 戻り先設定
+          </button>
+          <button type="button" class="btn btn-header-glass btn-sm" onclick="copyToolUrl()">
+            🔗 URLをコピー
+          </button>
         </div>
       </div>
-      <button type="button" class="btn-copy-url" id="btnCopyUrl" aria-label="URLをコピー">
-        <span>🔗 URLをコピー</span>
-      </button>
+
+      <!-- タイトル行（ツール名の右側に生成日時 2026/12/11 21:57:00 / 13px / rgba(255,255,255,0.8)） -->
+      <div class="header-top-row">
+        <div class="title-group">
+          <h1 class="main-title">ツール③「高圧ガス販売主任者学習」</h1>
+          <span class="generated-at">2026/12/11 21:57:00</span>
+        </div>
+      </div>
+      <p class="sub-caption">
+        1. 法令（⑤ 移動・消費・廃棄 12問 ／ ⑥ 容器・附属品 12問 ／ ⑦ 危険時の措置・事故届・立入検査 12問｜全36問）
+      </p>
+
+      <!-- 統一5タブ -->
+      <nav class="tab-bar" aria-label="学習メニュー">
+        <button type="button" class="tab-btn active" data-tab="dashboard">📊 進捗ダッシュボード</button>
+        <button type="button" class="tab-btn" data-tab="study">✍️ 反復演習モード</button>
+        <button type="button" class="tab-btn" data-tab="list">📚 問題一覧・検索</button>
+        <button type="button" class="tab-btn" data-tab="add">➕ 問題・範囲の追加管理</button>
+        <button type="button" class="tab-btn" data-tab="backup">💾 学習ログ・バックアップ</button>
+      </nav>
     </div>
   </header>
-
-  <!-- ナビゲーションタブ -->
-  <nav class="nav-bar" aria-label="学習メニュー">
-    <div class="nav-inner">
-      <button type="button" class="nav-tab active" data-tab="dashboard">📊 ダッシュボード</button>
-      <button type="button" class="nav-tab" data-tab="quiz">📝 四択演習</button>
-      <button type="button" class="nav-tab" data-tab="marubatsu">⭕ 一問一答（○×）</button>
-      <button type="button" class="nav-tab" data-tab="flashcard">🗂️ 暗記カード</button>
-      <button type="button" class="nav-tab" data-tab="weakness">🎯 弱点克服モード</button>
-      <button type="button" class="nav-tab" data-tab="logs">💾 学習ログ・バックアップ</button>
-    </div>
-  </nav>
 
   <!-- メインコンテンツ -->
   <main class="main-container">
 
-    <!-- 1. ダッシュボード -->
-    <section id="tab-dashboard" class="tab-section active">
-      <h2 class="section-heading">学習進捗ダッシュボード — ツール③「高圧ガス販売主任者学習」</h2>
-
-      <!-- 4カード構成KPIグリッド -->
+    <!-- ======================================================================
+         タブ1：進捗ダッシュボード
+         ====================================================================== -->
+    <section id="tab-dashboard">
+      <!-- 4列KPIカード -->
       <div class="kpi-grid">
         <div class="kpi-card">
-          <div class="kpi-label">総合習得率</div>
-          <div class="kpi-value green" id="kpiMasteryRate">0%</div>
-          <div class="kpi-sub" id="kpiMasteryCount">0 / 36 問習得</div>
+          <div class="kpi-label">全体習得率</div>
+          <div class="kpi-value blue" id="kpi-mastery-rate">0%</div>
+          <div class="kpi-sub" id="kpi-mastery-count">0 / 36問 習得済み</div>
         </div>
+
         <div class="kpi-card">
-          <div class="kpi-label">累計正答率</div>
-          <div class="kpi-value" id="kpiAccuracyRate">0%</div>
-          <div class="kpi-sub" id="kpiAccuracyCount">正解 0 / 解答 0 回</div>
+          <div class="kpi-label">累計演習回数</div>
+          <div class="kpi-value" id="kpi-total-attempts">0回</div>
+          <div class="kpi-sub" id="kpi-accuracy-rate">正答率 0%（2回連続正解で習得）</div>
         </div>
+
         <div class="kpi-card">
-          <div class="kpi-label">要復習問題数</div>
-          <div class="kpi-value orange" id="kpiReviewCount">0問</div>
-          <div class="kpi-sub">直近不正解・未定着の誤答あり</div>
+          <div class="kpi-label">要復習</div>
+          <div class="kpi-value amber" id="kpi-review-count">0問</div>
+          <div class="kpi-sub">
+            <button type="button" class="btn btn-amber btn-sm" style="margin-top:2px; padding:2px 8px; min-height:24px; font-size:11px;" onclick="startFilteredStudy('ALL', 'REVIEW')">
+              弱点演習へ →
+            </button>
+          </div>
         </div>
+
         <div class="kpi-card">
           <div class="kpi-label">学習継続状況</div>
-          <div class="kpi-value" id="kpiStreakDays">0日</div>
-          <div class="kpi-last-study" id="kpiLastStudy">最終学習：----/--/-- --:--</div>
+          <div class="kpi-value emerald" id="kpi-streak-days">0日</div>
+          <div class="kpi-sub" id="kpi-last-studied">最終学習：----/--/-- --:--</div>
         </div>
       </div>
 
       <!-- クイックスタート -->
-      <div class="card">
-        <h3 class="card-title">反復学習クイックスタート</h3>
-        <div class="quick-actions">
-          <button type="button" class="btn btn-primary" id="btnQuickAllQuiz">
-            🔀 全36問 四択シャッフル演習
+      <div class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">🚀 クイック反復演習スタート</h2>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+          <button type="button" class="btn btn-primary" onclick="startFilteredStudy('ALL', 'ALL')">
+            全問題シャッフル演習を開始
           </button>
-          <button type="button" class="btn btn-warning" id="btnQuickWeakness">
-            🎯 弱点克服モード（<span id="badgeWeaknessCount">0</span>問）
+          <button type="button" class="btn btn-amber" onclick="startFilteredStudy('ALL', 'REVIEW')">
+            要復習・弱点克服モード
           </button>
-          <button type="button" class="btn btn-success" id="btnQuickMarubatsu">
-            ⭕ スピード一問一答（○×）
-          </button>
-          <button type="button" class="btn btn-outline" id="btnQuickFlashcard">
-            🗂️ 暗記カードで総復習
+          <button type="button" class="btn btn-ghost" onclick="startFilteredStudy('ALL', 'UNMASTERED')">
+            未習得問題のみ演習
           </button>
         </div>
       </div>
 
-      <!-- 単元別進捗バーカード -->
-      <div class="card">
-        <h3 class="card-title">単元別 習得進捗・正答率（全36問）</h3>
-        <div id="unitProgressList"></div>
-      </div>
-
-      <!-- 直近学習ログ -->
-      <div class="card">
-        <h3 class="card-title">直近の学習履歴（最新5件）</h3>
-        <div class="log-list" id="dashRecentLogs">
-          <div class="log-item" style="color:#475569;">まだ学習履歴がありません。問題を解くと自動的に記録されます。</div>
+      <!-- 単元別進捗（タップで該当単元を演習） -->
+      <div class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">📚 単元別 習得状況（タップで該当単元を演習）</h2>
+        </div>
+        <div class="unit-grid" id="unit-progress-grid"></div>
+        <div style="border-top: 1px dashed #e2e8f0; padding-top: 10px; margin-top: 4px;">
+          <div style="font-size: 12px; font-weight: 700; color: #475569; margin-bottom: 4px;">小項目別クイック演習：</div>
+          <div class="subtopic-chips" id="subtopic-chips-container"></div>
         </div>
       </div>
     </section>
 
-    <!-- 2. 四択演習 -->
-    <section id="tab-quiz" class="tab-section">
-      <div class="filter-bar">
-        <select id="quizUnitSelect" class="filter-select" aria-label="出題単元フィルター">
-          <option value="ALL">全単元（単元⑤〜⑦：36問）</option>
-          <option value="単元⑤">単元⑤：移動・消費・廃棄（12問）</option>
-          <option value="単元⑥">単元⑥：容器・附属品（12問）</option>
-          <option value="単元⑦">単元⑦：危険時の措置・事故届・立入検査（12問）</option>
-        </select>
-        <label class="checkbox-wrap">
-          <input type="checkbox" id="chkQuizShuffle" checked />
-          出題順シャッフル
-        </label>
-        <button type="button" class="btn btn-primary btn-sm" id="btnQuizResetDeck">出題更新</button>
-      </div>
-
-      <div class="card">
-        <div class="q-meta">
-          <span class="badge-unit" id="quizUnitBadge">単元⑤</span>
-          <span class="q-count" id="quizCounter">問題 1 / 36</span>
-          <span class="badge-status st-new" id="quizStatusBadge">未学習</span>
+    <!-- ======================================================================
+         タブ2：反復演習モード（四択・一問一答・暗記カード）
+         ====================================================================== -->
+    <section id="tab-study" class="hidden">
+      <div class="section-card">
+        <div class="mode-switch-bar">
+          <button type="button" class="mode-pill active" data-mode="choice" onclick="setStudyMode('choice')">四択演習（選択肢シャッフル）</button>
+          <button type="button" class="mode-pill" data-mode="ox" onclick="setStudyMode('ox')">スピード一問一答（○×判定）</button>
+          <button type="button" class="mode-pill" data-mode="card" onclick="setStudyMode('card')">暗記カード（表裏フリップ＋自己評価）</button>
         </div>
-        <div class="q-subtopic" id="quizSubtopic">サブトピック</div>
-        <p class="q-text" id="quizQuestion">読み込み中...</p>
 
-        <div class="choice-list" id="quizChoices"></div>
-
-        <div class="explain-box" id="quizExplainBox">
-          <div class="judge-tag ok" id="quizJudgeTag">正解！</div>
-          <div><span class="law-badge" id="quizLawRef">根拠法令</span></div>
-          <div class="keypoint-box" id="quizKeyPoint"></div>
-          <p class="explain-detail" id="quizExplanation"></p>
-          <button type="button" class="btn btn-primary btn-block" id="btnQuizNext">次の問題へ ➔</button>
+        <div class="filter-bar">
+          <select id="study-unit-filter" class="form-select" onchange="rebuildStudyQueue()">
+            <option value="ALL">すべての単元（全36問）</option>
+          </select>
+          <select id="study-status-filter" class="form-select" onchange="rebuildStudyQueue()">
+            <option value="ALL">すべてのステータス</option>
+            <option value="UNMASTERED">未習得のみ</option>
+            <option value="REVIEW">要復習のみ</option>
+          </select>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="rebuildStudyQueue(true)">🔀 シャッフル</button>
         </div>
+
+        <div id="study-stage"></div>
       </div>
     </section>
 
-    <!-- 3. 一問一答（○×） -->
-    <section id="tab-marubatsu" class="tab-section">
-      <div class="filter-bar">
-        <select id="mbUnitSelect" class="filter-select" aria-label="一問一答の出題単元">
-          <option value="ALL">全単元（単元⑤〜⑦：36問）</option>
-          <option value="単元⑤">単元⑤：移動・消費・廃棄（12問）</option>
-          <option value="単元⑥">単元⑥：容器・附属品（12問）</option>
-          <option value="単元⑦">単元⑦：危険時の措置・事故届・立入検査（12問）</option>
-        </select>
-        <button type="button" class="btn btn-primary btn-sm" id="btnMbResetDeck">シャッフル再出題</button>
-      </div>
-
-      <div class="card">
-        <div class="q-meta">
-          <span class="badge-unit" id="mbUnitBadge">単元⑤</span>
-          <span class="q-count" id="mbCounter">問題 1 / 36</span>
-          <span class="badge-status st-new" id="mbStatusBadge">未学習</span>
+    <!-- ======================================================================
+         タブ3：問題一覧・検索
+         ====================================================================== -->
+    <section id="tab-list" class="hidden">
+      <div class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">📚 収録問題一覧・キーワード検索</h2>
+          <span id="list-count-badge" class="badge badge-blue">全36問</span>
         </div>
-        <div class="q-subtopic" id="mbSubtopic">サブトピック</div>
-        <p class="q-text" id="mbStatement">読み込み中...</p>
-
-        <div class="ox-grid">
-          <button type="button" class="ox-btn maru" id="btnMbTrue">
-            <span>⭕</span>
-            <span style="font-size:14px;">正しい（○）</span>
-          </button>
-          <button type="button" class="ox-btn batsu" id="btnMbFalse">
-            <span>❌</span>
-            <span style="font-size:14px;">誤り（×）</span>
-          </button>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px;">
+          <input type="text" id="list-search-input" class="form-input" style="flex: 1; min-width: 200px;" placeholder="キーワード検索（例：40℃、警戒標、イエローカード、塗色、5年、2年、事故届、無償収去 など）" oninput="renderQuestionList()" />
+          <select id="list-unit-filter" class="form-select" onchange="renderQuestionList()">
+            <option value="ALL">全単元表示</option>
+          </select>
         </div>
-
-        <div class="explain-box" id="mbExplainBox">
-          <div class="judge-tag ok" id="mbJudgeTag">正解！</div>
-          <div><span class="law-badge" id="mbLawRef">根拠法令</span></div>
-          <div class="keypoint-box" id="mbKeyPoint"></div>
-          <p class="explain-detail" id="mbExplanation"></p>
-          <button type="button" class="btn btn-primary btn-block" id="btnMbNext">次の問題へ ➔</button>
-        </div>
+        <div id="question-list-container"></div>
       </div>
     </section>
 
-    <!-- 4. 暗記カード -->
-    <section id="tab-flashcard" class="tab-section">
-      <div class="filter-bar">
-        <select id="fcUnitSelect" class="filter-select" aria-label="暗記カードの単元">
-          <option value="ALL">全単元（単元⑤〜⑦：36枚）</option>
-          <option value="UNMASTERED">未習得カードのみ</option>
-          <option value="単元⑤">単元⑤：移動・消費・廃棄（12枚）</option>
-          <option value="単元⑥">単元⑥：容器・附属品（12枚）</option>
-          <option value="単元⑦">単元⑦：危険時の措置・事故届・立入検査（12枚）</option>
-        </select>
-        <button type="button" class="btn btn-primary btn-sm" id="btnFcResetDeck">カード更新</button>
-      </div>
-
-      <div class="flashcard">
-        <div>
-          <div class="q-meta">
-            <span class="badge-unit" id="fcUnitBadge">単元⑤</span>
-            <span class="q-count" id="fcCounter">カード 1 / 36</span>
-            <span class="badge-status st-new" id="fcStatusBadge">未学習</span>
+    <!-- ======================================================================
+         タブ4：問題・範囲の追加管理（単元単位一括フォーム ＋ テキスト一括貼り付け）
+         ====================================================================== -->
+    <section id="tab-add" class="hidden">
+      <div class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">➕ 単元単位でのまとめて問題登録</h2>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px;">
+          <div>
+            <label style="font-size: 12px; font-weight: 700; display: block; margin-bottom: 4px;">単元名</label>
+            <input type="text" id="batch-unit-name" class="form-input" value="⑤ 移動・消費・廃棄" />
           </div>
-          <div class="q-subtopic" id="fcSubtopic">サブトピック</div>
-          <p class="q-text" id="fcFront">読み込み中...</p>
-        </div>
-
-        <div>
-          <button type="button" class="btn btn-outline btn-block" id="btnFcShowBack">
-            👀 答え・根拠法令・暗記ポイントを表示する
-          </button>
-
-          <div class="flash-back" id="fcBackArea">
-            <div style="margin-bottom:6px;"><span class="law-badge" id="fcLawRef">根拠法令</span></div>
-            <div class="flash-answer-head" id="fcAnswerHead">正解ポイント</div>
-            <div class="keypoint-box" id="fcKeyPoint"></div>
-            <p class="explain-detail" id="fcExplanation"></p>
-            <div class="flash-actions">
-              <button type="button" class="btn btn-warning" id="btnFcAgain">
-                🔄 もう一度（要復習）
-              </button>
-              <button type="button" class="btn btn-success" id="btnFcMastered">
-                ✅ 覚えた（習得）
-              </button>
-            </div>
+          <div>
+            <label style="font-size: 12px; font-weight: 700; display: block; margin-bottom: 4px;">小項目名</label>
+            <input type="text" id="batch-subtopic-name" class="form-input" value="移動の技術上の基準" />
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- 5. 弱点克服モード -->
-    <section id="tab-weakness" class="tab-section">
-      <div class="filter-bar" style="justify-content:space-between;">
-        <span style="font-size:13px; font-weight:700; color:#0f172a;" id="weaknessSummaryText">
-          🎯 一度でも間違えた問題・未習得の要復習問題を集中演習します
-        </span>
-        <button type="button" class="btn btn-warning btn-sm" id="btnWeaknessReload">リスト再抽出</button>
-      </div>
+        <div id="batch-forms-container"></div>
 
-      <div class="card" id="weaknessCardContainer">
-        <div class="q-meta">
-          <span class="badge-unit" id="wkUnitBadge">単元⑤</span>
-          <span class="q-count" id="wkCounter">問題 1 / 1</span>
-          <span class="badge-status st-weak" id="wkStatusBadge">要復習</span>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px;">
+          <button type="button" class="btn btn-ghost btn-sm" onclick="appendBatchFormRow()">＋ 問題枠を追加</button>
+          <button type="button" class="btn btn-primary" onclick="saveBatchFormQuestions()">💾 この単元の問題をまとめて登録する</button>
         </div>
-        <div class="q-subtopic" id="wkSubtopic">サブトピック</div>
-        <p class="q-text" id="wkQuestion">読み込み中...</p>
+      </div>
 
-        <div class="choice-list" id="wkChoices"></div>
-
-        <div class="explain-box" id="wkExplainBox">
-          <div class="judge-tag ok" id="wkJudgeTag">正解！</div>
-          <div><span class="law-badge" id="wkLawRef">根拠法令</span></div>
-          <div class="keypoint-box" id="wkKeyPoint"></div>
-          <p class="explain-detail" id="wkExplanation"></p>
-          <button type="button" class="btn btn-primary btn-block" id="btnWkNext">次の弱点問題へ ➔</button>
+      <!-- テキスト一括貼り付け登録 -->
+      <div class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">📋 テキスト一括貼り付け登録</h2>
+        </div>
+        <p style="font-size: 12px; color: #475569; margin: 0 0 8px 0;">
+          1行1問で <code>小項目 | 問題文 | 選択肢1 | 選択肢2 | 選択肢3 | 選択肢4 | 正解番号(1-4) | 解説</code> の形式で貼り付けて一括追加できます。
+        </p>
+        <div style="margin-bottom: 8px;">
+          <label style="font-size: 12px; font-weight: 700; display: block; margin-bottom: 4px;">登録先の単元名</label>
+          <input type="text" id="bulk-target-unit" class="form-input" value="⑥ 容器・附属品" />
+        </div>
+        <textarea id="bulk-paste-textarea" class="form-textarea" rows="5" placeholder="容器の塗色 | 酸素の容器の塗色はどれか。 | 黒色 | 赤色 | 白色 | 黄色 | 1 | 容器保安規則第10条により、酸素は黒色です。"></textarea>
+        <div style="margin-top: 8px;">
+          <button type="button" class="btn btn-emerald btn-sm" onclick="bulkImportFromText()">📥 一括貼り付けから追加する</button>
         </div>
       </div>
     </section>
 
-    <!-- 6. 学習ログ・バックアップ -->
-    <section id="tab-logs" class="tab-section">
-      <div class="card">
-        <h3 class="card-title">解答履歴ログ（最新50件）</h3>
-        <p style="font-size:13px; color:#475569; margin:0 0 10px;">
-          進捗データは <code>koho_gas_tool3_progress_v1</code> に自動保存され、ブラウザ終了・再開後もそのまま継続できます。
+    <!-- ======================================================================
+         タブ5：学習ログ・バックアップ（トップダッシュボード戻り先URL設定含む）
+         ====================================================================== -->
+    <section id="tab-backup" class="hidden">
+      <!-- トップダッシュボード戻り先URL設定カード -->
+      <div class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">🧭 トップダッシュボード戻り先URL設定</h2>
+        </div>
+        <p style="font-size: 12px; color: #475569; margin: 0 0 10px 0;">
+          統合トップダッシュボードのURLを登録しておくと、ヘッダーおよび画面下部の「← トップのダッシュボードへ戻る」ボタンからワンタップで戻れます。（URLパラメータ <code>?top=...</code> または <code>?return_to=...</code> 付きで開かれた場合は自動登録されます）
         </p>
-        <div class="log-list" id="fullLogList">
-          <div class="log-item" style="color:#475569;">まだ学習履歴がありません。</div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px;">
+          <input type="url" id="backup-top-url-input" class="form-input" style="flex: 1; min-width: 220px;" placeholder="https://...（統合トップダッシュボードのURL）" />
+          <button type="button" class="btn btn-primary btn-sm" onclick="saveTopUrlFromBackupTab()">💾 URLを保存</button>
+          <button type="button" class="btn btn-top-back btn-sm" onclick="navigateToTopDashboard()">← 今すぐ戻る</button>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="clearTopDashboardUrl()">解除</button>
         </div>
       </div>
 
-      <div class="card">
-        <h3 class="card-title">学習データのJSONエクスポート・インポート復元</h3>
-        <p style="font-size:13px; color:#475569; margin:0 0 10px;">
-          別端末へのデータ移行やバックアップ保存用です。書き出したJSONを貼り付けて復元できます。
-        </p>
-        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
-          <button type="button" class="btn btn-primary btn-sm" id="btnExportJson">📤 JSONエクスポート</button>
-          <button type="button" class="btn btn-outline btn-sm" id="btnCopyJson">📋 JSONをコピー</button>
-          <button type="button" class="btn btn-success btn-sm" id="btnImportJson">📥 JSONインポート復元</button>
+      <!-- 進捗データバックアップ -->
+      <div class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">💾 学習進捗ログのエクスポート・インポート</h2>
         </div>
-        <textarea id="jsonTextArea" class="json-area" placeholder="ここにバックアップ用JSONが表示されます。復元時はJSONを貼り付けて「JSONインポート復元」を押してください。"></textarea>
-      </div>
-
-      <div class="card">
-        <h3 class="card-title">進捗データのリセット</h3>
-        <p style="font-size:13px; color:#475569; margin:0 0 10px;">
-          すべての解答回数・正解回数・連続正解数・習得フラグ・学習ログを初期状態に戻します。
+        <p style="font-size: 12px; color: #475569; margin: 0 0 10px 0;">
+          保存キー：<code>koho_gas_tool3_progress_v1</code>（統合トップダッシュボードの「進捗JSON読込」にもそのまま取り込めます）
         </p>
-        <button type="button" class="btn btn-danger btn-sm" id="btnOpenResetModal">🗑️ 進捗リセット</button>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;">
+          <button type="button" class="btn btn-primary btn-sm" onclick="exportProgressJson()">📤 進捗JSONを出力・コピー</button>
+          <button type="button" class="btn btn-emerald btn-sm" onclick="downloadProgressJson()">⬇️ JSONファイルを保存</button>
+          <button type="button" class="btn btn-amber btn-sm" onclick="openResetModal()">🗑️ 学習履歴をリセット</button>
+        </div>
+        <textarea id="backup-json-textarea" class="form-textarea" rows="6" placeholder="ここにバックアップJSONを貼り付けて復元・マージできます"></textarea>
+        <div style="margin-top: 8px; display: flex; flex-wrap: wrap; gap: 8px;">
+          <button type="button" class="btn btn-primary btn-sm" onclick="importProgressJson(false)">📥 JSONから上書き復元</button>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="importProgressJson(true)">➕ 既存進捗にマージ統合</button>
+        </div>
       </div>
     </section>
 
   </main>
 
-  <!-- フッター -->
-  <footer class="app-footer">
-    ツール③「高圧ガス販売主任者学習」｜高圧ガス販売主任者試験（1. 法令：単元⑤〜⑦ 全36問）反復学習ツール
-  </footer>
+  <!-- 画面下部固定バー（「← トップのダッシュボードへ戻る」リンク） -->
+  <div class="floating-bottom-bar">
+    <div class="floating-bottom-inner">
+      <div style="font-size: 12px; color: #475569;">
+        <strong id="bottom-status-text" style="color: #0f172a;">ツール③ 習得: 0 / 36問 (0%)</strong>
+      </div>
+      <button type="button" class="btn btn-top-back btn-sm" onclick="navigateToTopDashboard()">
+        ← トップのダッシュボードへ戻る
+      </button>
+    </div>
+  </div>
 
-  <!-- トースト通知 -->
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <!-- トップダッシュボードURL設定モーダル -->
+  <div id="modal-top-url" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="section-header">
+        <h3 class="section-title">🧭 トップのダッシュボードURL設定</h3>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="closeModal('modal-top-url')">✕</button>
+      </div>
+      <p style="font-size: 12px; color: #475569; margin: 0 0 10px 0;">
+        統合トップダッシュボードのURL（トップ画面の「🔗 トップURLをコピー」で取得したURL）を貼り付けて保存してください。次回以降はワンタップでトップ画面へ戻れます。
+      </p>
+      <div style="margin-bottom: 12px;">
+        <input type="url" id="modal-top-url-input" class="form-input" placeholder="https://...#top" />
+      </div>
+      <div style="display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap;">
+        <button type="button" class="btn btn-ghost btn-sm" onclick="closeModal('modal-top-url')">閉じる</button>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="goBackHistoryFallback()">履歴で戻る</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="saveTopUrlFromModal(false)">保存のみ</button>
+        <button type="button" class="btn btn-top-back btn-sm" onclick="saveTopUrlFromModal(true)">保存してトップへ移動 ↗</button>
+      </div>
+    </div>
+  </div>
 
   <!-- リセット確認モーダル -->
-  <div id="resetModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
-    <div class="modal-card">
-      <h3 class="modal-title" id="resetModalTitle">学習進捗のリセット確認</h3>
-      <div class="modal-body">
-        ツール③「高圧ガス販売主任者学習」のすべての習得状況・正答率・学習継続状況・履歴ログを初期化します。この操作は元に戻せません。よろしいですか？
-      </div>
-      <div class="modal-actions">
-        <button type="button" class="btn btn-outline btn-sm" id="btnCancelReset">キャンセル</button>
-        <button type="button" class="btn btn-danger btn-sm" id="btnConfirmReset">リセットする</button>
+  <div id="modal-reset" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <h3 class="section-title" style="color: #b91c1c; margin-bottom: 8px;">⚠️ 学習進捗のリセット確認</h3>
+      <p style="font-size: 13px; color: #334155; margin: 0 0 14px 0;">
+        ツール③の習得履歴・演習回数をすべて初期状態に戻しますか？
+      </p>
+      <div style="display: flex; justify-content: flex-end; gap: 8px;">
+        <button type="button" class="btn btn-ghost btn-sm" onclick="closeModal('modal-reset')">キャンセル</button>
+        <button type="button" class="btn btn-sm" style="background: #dc2626; border-color: #dc2626; color: #fff;" onclick="executeResetProgress()">リセットする</button>
       </div>
     </div>
   </div>
 
   <script>
-    /* =====================================================================
-       全36問の問題データ定義（単元⑤ 12問・単元⑥ 12問・単元⑦ 12問）
-       ===================================================================== */
-    const QUESTIONS = [
-      // ===================================================================
-      // 単元⑤：移動・消費・廃棄（12問）
-      // ===================================================================
+    /* ==========================================================================
+       1. セーフティストレージ（iOS WebView フォールバック付き）
+       ========================================================================== */
+    const SafeStorage = (() => {
+      const mem = {};
+      let ok = false;
+      try {
+        window.localStorage.setItem("__t3_test__", "1");
+        window.localStorage.removeItem("__t3_test__");
+        ok = true;
+      } catch (e) {
+        ok = false;
+      }
+      return {
+        getItem(k) {
+          if (ok) {
+            try { return window.localStorage.getItem(k); } catch (e) { return mem[k] || null; }
+          }
+          return mem[k] || null;
+        },
+        setItem(k, v) {
+          mem[k] = v;
+          if (ok) {
+            try { window.localStorage.setItem(k, v); } catch (e) {}
+          }
+        },
+        removeItem(k) {
+          delete mem[k];
+          if (ok) {
+            try { window.localStorage.removeItem(k); } catch (e) {}
+          }
+        }
+      };
+    })();
+
+    const STORAGE_KEY = "koho_gas_tool3_progress_v1";
+    const TOP_URL_KEY = "koho_gas_top_dashboard_url_v1";
+
+    /* ==========================================================================
+       2. 収録問題データ（1. 法令：⑤ 移動・消費・廃棄 12問 ／ ⑥ 容器・附属品 12問 ／ ⑦ 危険時の措置・事故届・立入検査 12問）
+       ========================================================================== */
+    const DEFAULT_QUESTIONS = [
+      // --- ⑤ 移動・消費・廃棄（12問） ---
       {
-        id: "U5-01",
-        unit: "単元⑤",
-        subtopic: "車両による運搬基準（警戒標の掲示）",
-        question: "車両により高圧ガスを移動するときに掲げる「警戒標」に関する記述として、正しいものはどれか。",
+        id: "t3_q01",
+        unit: "⑤ 移動・消費・廃棄",
+        subtopic: "移動の基準（温度・積載）",
+        q: "車両（自動車）に充てん容器等を積載して高圧ガスを移動する際の容器の温度管理および積載方法の基準として正しいものはどれか。",
         choices: [
-          "警戒標は、車両の前方および後方の見やすい箇所に掲げなければならない。",
-          "警戒標は、車両の運転席側ドアおよび助手席側ドアの2か所に貼付すれば、前後への掲示は不要である。",
-          "可燃性ガスや毒性ガスであっても、内容積20リットル以下の容器1本だけを積載して移動する場合は警戒標の掲示が免除される。",
-          "警戒標は、高速道路を走行する場合に限り掲示義務があり、一般道路のみを走行する場合は掲示しなくてよい。"
+          "充てん容器等は常に温度40℃以下に保ち、転落、転倒等による衝撃およびバルブの損傷を防止するため木枠・ロープ等で確実に固定すること。",
+          "充てん容器等は温度50℃以下に保ち、荷台のスペースを節約するためすべて横積みにして積載すること。",
+          "短距離（30分以内）の移動であれば、容器の固定措置を省略して荷台に立てたまま運搬してよい。",
+          "充てん容器と残ガス容器を同一車両に積載することは法令で全面的に禁止されている。"
         ],
         answerIndex: 0,
-        marubatsuStatement: "車両で高圧ガスを移動するときは、原則として車両の前方および後方の見やすい箇所に警戒標を掲げなければならない。",
-        marubatsuAnswer: true,
-        lawRef: "高圧ガス保安法第23条／一般高圧ガス保安規則第49条第1項第1号",
-        keyPoint: "警戒標は「車両の前方・後方の見やすい箇所」に掲示！可燃性ガス・毒性ガス・酸素は少量（20L以下1本）でも掲示義務あり。",
-        explanation: "高圧ガスを積載した車両は、周囲の車両や歩行者に危険を知らせるため、原則として車両の前方および後方の見やすい箇所に「高圧ガス」の警戒標を掲げる必要があります。掲示が除外されるのは、内容積20L以下の不活性ガス等の容器のみを積載し合計内容積が40L以下の場合などに限られ、可燃性ガス・毒性ガス・酸素は少量でも掲示が必須です。"
+        oxStatement: "車両により高圧ガスを移動するときは、充てん容器等を常に温度40℃以下に保ち、転落・転倒・バルブ損傷防止措置を講じなければならない。",
+        oxAnswer: true,
+        explanation: "法第23条・一般則第49条・第50条により、移動中の容器温度は常に「40℃以下」に保ち、衝撃・バルブ損傷防止措置を講ずる必要があります。"
       },
       {
-        id: "U5-02",
-        unit: "単元⑤",
-        subtopic: "車両による運搬基準（消火設備・防災工具・イエローカード）",
-        question: "可燃性ガスまたは毒性ガスを車両により移動する際の携行品に関する記述として、誤っているものはどれか。",
+        id: "t3_q02",
+        unit: "⑤ 移動・消費・廃棄",
+        subtopic: "移動の基準（警戒標）",
+        q: "車両により高圧ガスを移動する場合の「警戒標（『高圧ガス』の表示）」の掲示基準として正しいものはどれか。",
         choices: [
-          "可燃性ガスまたは酸素を移動するときは、そのガスの種類に応じた消火設備を携行しなければならない。",
-          "災害の発生を防止するための応急措置に必要な資材および工具（防災工具）を携行しなければならない。",
-          "ガスの名称、性状および災害発生防止のために必要な注意事項を記載した書面（イエローカード等）を携行し、運転者に遵守させなければならない。",
-          "イエローカード（携行書面）は、事業所の事務所内に保管しておけばよく、移動する車両内に携行する必要はない。"
-        ],
-        answerIndex: 3,
-        marubatsuStatement: "可燃性ガスや毒性ガスを車両で移動するときは、消火設備・防災工具のほか、ガスの性状や応急措置を記載した書面（イエローカード等）を車両に携行しなければならない。",
-        marubatsuAnswer: true,
-        lawRef: "一般高圧ガス保安規則第49条第1項第11号・第13号",
-        keyPoint: "移動時の携行3点セット＝「消火設備」「防災工具」「イエローカード（携行書面）」！必ず車両に携行すること。",
-        explanation: "可燃性ガス・毒性ガス等を車両で移動するときは、万一の漏えいや事故に備え、①消火設備、②応急措置用の資材・工具（防災工具）、③ガスの名称・性状・応急措置・緊急連絡先を記載した書面（イエローカード等）を車両に携行し、運転者にその内容を遵守させなければなりません。"
-      },
-      {
-        id: "U5-03",
-        unit: "単元⑤",
-        subtopic: "車両による運搬基準（監視人の同乗要件）",
-        question: "車両による高圧ガスの移動における「監視人の同乗」に関する記述として、正しいものはどれか。",
-        choices: [
-          "一定数量以上の可燃性ガス、毒性ガスまたは酸素を移動するときは、高圧ガス移動監視者免状の交付を受けた者等の監視人を同乗させなければならない。",
-          "すべての高圧ガスの移動について、容器の本数や容量にかかわらず必ず運転者以外に2名以上の監視人を同乗させなければならない。",
-          "移動監視者は、高圧ガス保安法上の資格や講習修了は不要であり、運転免許証を持つ社員であれば誰でも務めることができる。",
-          "高圧ガスを積載した車両で長距離を移動する場合でも、監視人が同乗していれば運転者の交代要員を配置する必要はない。"
+          "車両の前方および後方から見やすい箇所に警戒標を掲げること（ただし、圧縮ガス300m³未満・液化ガス3,000kg未満等の少量移動の適用除外を除く。なお、可燃性ガス・毒性ガス・酸素は一定量以上で掲示義務あり）。",
+          "警戒標は車両の左側面のドアに1枚だけ貼付すればよい。",
+          "内容積1Lの携帯用カセットボンベ1本を自家用車で運ぶ場合でも、必ず車両前後に警戒標を掲げなければならない。",
+          "警戒標の文字は青地に白色で「危険物積載」と記載する。"
         ],
         answerIndex: 0,
-        marubatsuStatement: "一定数量以上の可燃性ガス・毒性ガス・酸素を車両で移動するときは、所定の資格を有する監視人を同乗させなければならない。",
-        marubatsuAnswer: true,
-        lawRef: "一般高圧ガス保安規則第49条第1項第17号",
-        keyPoint: "基準数量以上の「可燃性ガス・毒性ガス・酸素」を移動するときは「監視人の同乗」が義務（移動監視者免状所持者等）。",
-        explanation: "一定数量以上の可燃性ガス・毒性ガス・酸素を車両で移動する際は、高圧ガス移動監視者免状の交付を受け、所定の講習を修了した者等の監視人を同乗させる必要があります。また、長距離連続運転となる場合は運転者の疲労による事故を防ぐため交代運転手の配置等が必要です。"
+        oxStatement: "所定の基準数量以上の高圧ガスを車両で移動するときは、車両の前方および後方から見やすい箇所に「高圧ガス」の警戒標を掲げなければならない。",
+        oxAnswer: true,
+        explanation: "警戒標は「車両の前方・後方から見やすい箇所」に掲げます。原則は圧縮ガス300m³以上・液化ガス3,000kg以上ですが、可燃性ガス・毒性ガス・酸素はより少ない数量（LPガス1,000kg以上等）から掲示が必要です。"
       },
       {
-        id: "U5-04",
-        unit: "単元⑤",
-        subtopic: "車両による運搬基準（積載方法・40℃以下保持）",
-        question: "充てん容器等を車両に積載して移動する際の積載方法および温度管理に関する基準として、誤っているものはどれか。",
+        id: "t3_q03",
+        unit: "⑤ 移動・消費・廃棄",
+        subtopic: "移動の基準（携行書面・資機材）",
+        q: "一定数量以上の高圧ガスを車両で移動する際に携行しなければならない書面（いわゆるイエローカード等）および防災資機材として正しいものはどれか。",
         choices: [
-          "充てん容器等は、移動中もその温度を常に40℃以下に保たなければならない。",
-          "充てん容器等は、転落、転倒、著しい動揺および衝撃によるバルブの損傷を防止する措置を講じて積載しなければならない。",
-          "残ガス容器は、内部に高圧ガスがほとんど残っていないため、温度管理や転倒防止措置の対象から除外されている。",
-          "直射日光による温度上昇を防ぐため、必要に応じて通風の良いシートや日よけ等で覆う措置を講じる。"
-        ],
-        answerIndex: 2,
-        marubatsuStatement: "残ガス容器であっても、車両で移動するときは充てん容器と同様に温度40℃以下保持や転倒・衝撃防止措置が必要である。",
-        marubatsuAnswer: true,
-        lawRef: "一般高圧ガス保安規則第49条第1項第3号・第4号",
-        keyPoint: "移動時の容器温度上限は「40℃以下」！「残ガス容器」も充てん容器とまったく同じ規制を受ける。",
-        explanation: "高圧ガス保安法では「充てん容器等」に「残ガス容器」も含まれます。したがって、残ガス容器を車両で移動する場合であっても、常に温度を40℃以下に保ち、ロープ掛け・荷台枠・ゴムマット・容器キャップ装着などにより転落・転倒・バルブ損傷を防止する措置が義務付けられています。"
-      },
-      {
-        id: "U5-05",
-        unit: "単元⑤",
-        subtopic: "車両による運搬基準（駐車の制限）",
-        question: "高圧ガスを積載した車両の「駐車」に関する技術上の基準として、正しいものはどれか。",
-        choices: [
-          "やむを得ない場合を除き、学校、病院、劇場その他多数の人が集合する施設の付近を避けて駐車しなければならない。",
-          "車両を駐車するときは、荷物の積み卸し時を除き、運転者が車両から離れて施錠しておけば監視の必要はない。",
-          "パーキングエリア内であれば、可燃性ガス積載車両のすぐ隣で火気を使用して調理を行っても差し支えない。",
-          "住宅密集地の路上に一晩中駐車する場合でも、警戒標を掲げていれば保安上の問題はない。"
+          "高圧ガスの名称・性状および災害発生時の応急措置を記載した書面（イエローカード）、ならびにガスの種類に応じた消火設備・防災工具・保護具等を携行すること。",
+          "運転者の戸籍謄本および会社の登記簿謄本のみを携行すればよい。",
+          "消火器や防災工具は最寄りの消防署に配備されているため、車両への積載は不要である。",
+          "イエローカードは本社事務所の金庫に保管し、車両には持ち込まないこと。"
         ],
         answerIndex: 0,
-        marubatsuStatement: "高圧ガス積載車両を駐車するときは、やむを得ない場合を除き学校・病院等の付近を避け、原則として車両から離れてはならない。",
-        marubatsuAnswer: true,
-        lawRef: "一般高圧ガス保安規則第49条第1項第16号",
-        keyPoint: "駐車の3原則＝①学校・病院・劇場など人が集まる場所の付近を避ける、②安全な場所を選ぶ、③やむを得ない場合を除き車両から離れない。",
-        explanation: "高圧ガスを積載した車両の駐車時は、事故や盗難を防ぐため、①学校・病院・映画館など多数の人が集合する場所の付近を避けること、②交通の妨げや危険を及ぼす場所を避けること、③やむを得ない場合を除き車両から離れないこと（離れる場合は監視人の配置等の保安措置を講じること）が義務付けられています。"
+        oxStatement: "所定の数量以上の高圧ガスを移動するときは、災害発生時の応急措置や連絡先を記載した書面（イエローカード）および消火設備・防災工具等を携行しなければならない。",
+        oxAnswer: true,
+        explanation: "事故時の迅速な初動対応と警察・消防への情報伝達のため、イエローカード、消火器、漏えい防止用工具・保護具等の携行が義務付けられています。"
       },
       {
-        id: "U5-06",
-        unit: "単元⑤",
-        subtopic: "特定高圧ガスの消費（特定高圧ガス消費者となる要件・数量）",
-        question: "高圧ガス保安法における「特定高圧ガス消費者」に該当するガスの種類と貯蔵設備の貯蔵能力の基準として、正しいものはどれか。",
+        id: "t3_q04",
+        unit: "⑤ 移動・消費・廃棄",
+        subtopic: "移動の基準（監視人・運転体制）",
+        q: "一定数量以上の可燃性ガス・毒性ガス・酸素を車両で長距離・長時間移動する際の「運転者2名体制または監視人の同乗」が必要となる基準として正しいものはどれか。",
         choices: [
-          "液化塩素：貯蔵設備の貯蔵能力が 1,000キログラム 以上（または導管により供給を受ける場合）",
-          "圧縮水素：貯蔵設備の貯蔵能力が 3,000立方メートル 以上",
-          "圧縮天然ガス：貯蔵設備の貯蔵能力が 1,000立方メートル 以上",
-          "液化酸素・液化アンモニア：貯蔵設備の貯蔵能力が 300キログラム 以上"
+          "1日の運転時間が9時間を超える場合、または連続運転時間が4時間を超える場合（片道200km超等の基準に該当するとき）は、運転者2名または監視人を乗務させること。",
+          "移動距離が10kmを超えるすべての高圧ガス運搬車両に、必ず運転者2名の乗務が義務付けられている。",
+          "高速道路を走行する場合は、距離や時間にかかわらず運転者1名でよい。",
+          "監視人は車両に乗車せず、別の乗用車で後方を追尾しなければならない。"
         ],
         answerIndex: 0,
-        marubatsuStatement: "特定高圧ガス消費者に該当する貯蔵能力の基準は、圧縮水素・圧縮天然ガスが100m³以上（または300m³以上）、液化酸素・液化アンモニア・LPガスが3,000kg以上、液化塩素が1,000kg以上である。",
-        marubatsuAnswer: true,
-        lawRef: "高圧ガス保安法第24条の2／一般高圧ガス保安規則第53条",
-        keyPoint: "特定高圧ガスの基準数量：液化塩素は「1,000kg以上」、液化酸素・液化アンモニア・LPガスは「3,000kg以上」、圧縮水素・圧縮天然ガスは「300m³（一般則基準）以上」、特殊高圧ガスは「量問わずすべて」！",
-        explanation: "特定高圧ガス消費者となる貯蔵設備の貯蔵能力は、①圧縮水素・圧縮天然ガス：300m³以上（旧基準・特定施設区分100m³〜300m³）、②液化酸素・液化アンモニア・液化石油ガス：3,000kg以上、③液化塩素：1,000kg以上、④特殊高圧ガス（アルシン・シラン等）：数量にかかわらずすべて該当します。"
+        oxStatement: "一定数量以上の可燃性ガス・毒性ガス・酸素を長距離・長時間移動する場合（連続運転4時間超等）は、運転者2名交代または監視人の同乗が必要となる。",
+        oxAnswer: true,
+        explanation: "一般則第50条等により、所定数量以上の可燃性・毒性・酸素の移動において、片道200km超で1日9時間超または連続運転4時間超となる場合は、運転者2名または監視人の同乗が必要です。"
       },
       {
-        id: "U5-07",
-        unit: "単元⑤",
-        subtopic: "特定高圧ガスの消費（消費開始の届出期限・変更・廃止）",
-        question: "特定高圧ガス消費者が都道府県知事に対して行う届出に関する記述として、正しいものはどれか。",
+        id: "t3_q05",
+        unit: "⑤ 移動・消費・廃棄",
+        subtopic: "移動の基準（駐車制限）",
+        q: "高圧ガスを積載した車両の移動中における「駐車」に関する基準として正しいものはどれか。",
         choices: [
-          "特定高圧ガスの消費を開始しようとするときは、消費開始の日の20日前までに、事業所ごとに都道府県知事に届け出なければならない。",
-          "特定高圧ガスを消費するには、あらかじめ都道府県知事の許可を受けなければならない。",
-          "特定高圧ガス消費者が消費を廃止したときは、廃止の日から30日以内に経済産業大臣に届け出なければならない。",
-          "特定高圧ガスの消費施設の位置や構造を変更するときは、変更工事が完了した後に遅滞なく届け出ればよい。"
+          "食事や休憩等のため駐車するときは、学校・病院・商業施設等の混雑した場所や周囲に火気のある場所を避け、かつ、やむを得ない場合を除き車両から離れないこと。",
+          "高速道路のサービスエリアであれば、鍵をかけずに車両から2時間以上離れてもよい。",
+          "住宅密集地の路上に一晩中駐車して保管してよい。",
+          "駐車中はエンジンを必ずかけたままにしておかなければならない。"
         ],
         answerIndex: 0,
-        marubatsuStatement: "特定高圧ガス消費者は、消費開始の日の20日前までに、事業所ごとに都道府県知事に届け出なければならない。",
-        marubatsuAnswer: true,
-        lawRef: "高圧ガス保安法第24条の2第1項・第24条の4",
-        keyPoint: "特定高圧ガス消費の開始届は「消費開始の日の20日前まで」に都道府県知事へ提出（許可制ではなく届出制）。",
-        explanation: "特定高圧ガス消費者は許可制ではなく届出制であり、消費開始の日の「20日前まで」に事業所ごとに都道府県知事に届け出ます。また、消費施設の位置・構造やガスの種類を変更するときは「あらかじめ」届け出、消費を廃止したときは「遅滞なく」届け出ます。"
+        oxStatement: "高圧ガス移動中の駐車は、混雑した場所や火気のある場所を避け、やむを得ない場合を除き車両から離れてはならない。",
+        oxAnswer: true,
+        explanation: "盗難・いたずら防止および万一の漏えい時における早期発見・被害拡大防止のため、混雑場所の回避と車両監視義務が課されています。"
       },
       {
-        id: "U5-08",
-        unit: "単元⑤",
-        subtopic: "特定高圧ガスの消費（消費の技術上の基準）",
-        question: "特定高圧ガス（可燃性ガス・毒性ガス・酸素等）の消費に係る技術上の基準として、誤っているものはどれか。",
+        id: "t3_q06",
+        unit: "⑤ 移動・消費・廃棄",
+        subtopic: "特定高圧ガス消費者の要件",
+        q: "高圧ガス保安法第24条の2に規定する「特定高圧ガス消費者」に該当する貯蔵能力の基準の組み合わせとして正しいものはどれか。",
         choices: [
-          "消費施設（貯蔵設備・消費設備）の周囲2メートル以内においては、火気の使用を禁じ、引火性・発火性の物を置かないこと。",
-          "充てん容器等のバルブは、断熱圧縮や静電気火花による発火を防止するため、静かに開閉すること。",
-          "消費設備の気密試験や点検を行うときは、酸素ガスを使用して加圧し漏えいの有無を確認すること。",
-          "毒性ガスの消費施設には、防毒マスクその他の保護具および除害のための薬剤・資材を備えること。"
-        ],
-        answerIndex: 2,
-        marubatsuStatement: "消費設備の気密試験を行うときは、酸素ガスや可燃性ガスを使用してはならず、空気や窒素等の不活性ガスを使用しなければならない。",
-        marubatsuAnswer: true,
-        lawRef: "高圧ガス保安法第24条の3／一般高圧ガス保安規則第55条・第60条",
-        keyPoint: "気密試験に「酸素・可燃性ガス」は絶対厳禁（爆発の危険）！バルブは「静かに開閉」、周囲「2m以内火気厳禁」。",
-        explanation: "消費設備の気密試験やガス置換に酸素を使用すると、配管内の油分やごみと激しく反応して爆発事故を起こすため厳禁です。気密試験には空気または窒素等の不活性ガスを使用します。また、バルブの急開は断熱圧縮による急激な温度上昇を招くため「静かに開閉」します。"
-      },
-      {
-        id: "U5-09",
-        unit: "単元⑤",
-        subtopic: "特定高圧ガスの消費（特定高圧ガス取扱主任者）",
-        question: "特定高圧ガス消費者が選任する「特定高圧ガス取扱主任者」に関する記述として、誤っているものはどれか。",
-        choices: [
-          "特定高圧ガス消費者は、事業所ごとに特定高圧ガス取扱主任者を選任しなければならない。",
-          "特定高圧ガス取扱主任者を選任し、または解任したときは、遅滞なくその旨を都道府県知事に届け出なければならない。",
-          "特定高圧ガス取扱主任者は、特定高圧ガスの消費に係る保安に関する職務を行う。",
-          "特定高圧ガス取扱主任者は、必ず甲種化学責任者免状または第一種販売主任者免状の交付を受けている者でなければ選任できない。"
-        ],
-        answerIndex: 3,
-        marubatsuStatement: "特定高圧ガス取扱主任者は、免状所持者のほか、高圧ガス保安協会の講習修了者や一定の消費経験者からも選任することができる。",
-        marubatsuAnswer: true,
-        lawRef: "高圧ガス保安法第28条第2項／一般高圧ガス保安規則第73条",
-        keyPoint: "特定高圧ガス取扱主任者は、免状所持者だけでなく「講習修了者・一定の消費経験者」でも選任可能！選任・解任時は「遅滞なく」届出。",
-        explanation: "特定高圧ガス取扱主任者の選任資格には、製造保安責任者免状・販売主任者免状の所持者だけでなく、高圧ガス保安協会が行う特定高圧ガス取扱主任者講習の修了者や、一定期間以上の消費実務経験者も含まれます。選任・解任したときは遅滞なく都道府県知事に届け出ます。"
-      },
-      {
-        id: "U5-10",
-        unit: "単元⑤",
-        subtopic: "高圧ガスの廃棄に係る技術上の基準（場所・火気・除害）",
-        question: "高圧ガスを廃棄する際の技術上の基準（一般則第62条）に関する記述として、正しいものはどれか。",
-        choices: [
-          "可燃性ガスまたは毒性ガスを廃棄するときは、火気を取り扱う場所や引火性・発火性の物を堆積した場所の付近を避けなければならない。",
-          "可燃性ガスを廃棄する場合は、周囲に人がいなければ、換気設備のない屋内であっても少量ずつ放出することができる。",
-          "毒性ガスを廃棄するときは、通風の良い屋外であれば、除害措置を講じずにそのまま大気中に放出してよい。",
-          "高圧ガスを廃棄する作業は、時間短縮のため、複数の充てん容器を連結して一度に大量放出しなければならない。"
+          "圧縮水素：300m³以上、圧縮天然ガス：300m³以上、液化酸素：3,000kg以上、液化アンモニア：3,000kg以上、液化石油ガス：3,000kg以上、液化塩素：1,000kg以上、特殊高圧ガス（アルシン等7品目）：すべて（0超）",
+          "すべての高圧ガスについて、一律に貯蔵能力100m³（液化ガス1,000kg）以上",
+          "窒素・アルゴン・二酸化炭素をそれぞれ300m³以上貯蔵して消費する者",
+          "一般家庭で50kg容器のLPガスを2本（計100kg）使用している消費者"
         ],
         answerIndex: 0,
-        marubatsuStatement: "毒性ガスを廃棄するときは、大気中にそのまま放出せず、除害剤による中和・吸収などの除害措置を講じなければならない。",
-        marubatsuAnswer: true,
-        lawRef: "高圧ガス保安法第25条／一般高圧ガス保安規則第62条",
-        keyPoint: "廃棄の4大ルール：①火気・引火性物質の付近NG、②屋内NG（通風の良い場所）、③毒性ガスは必ず除害措置、④1本ずつ少量ずつ放出！",
-        explanation: "法第25条および一般則第62条では、高圧ガスを廃棄する際は①火気を取り扱う場所（原則周囲8m以内）や引火性・発火性物質の堆積場所を避けること、②可燃性ガスは通風の良い場所で少量ずつ放出すること、③毒性ガスは必ず除害剤で中和・吸収等の除害措置を講じること、④複数容器の同時廃棄をしないことが義務付けられています。"
+        oxStatement: "特定高圧ガス（7品目＋特殊高圧ガス）を所定の貯蔵能力（液化石油ガスは3,000kg以上、液化塩素は1,000kg以上、特殊高圧ガスはすべて）以上で消費する者は特定高圧ガス消費者となる。",
+        oxAnswer: true,
+        explanation: "特定高圧ガスは「圧縮水素・CNG（300m³以上）」「液化酸素・液化アンモニア・LPガス（3,000kg以上）」「液化塩素（1,000kg以上）」「特殊高圧ガス7品目（すべて）」です。"
       },
       {
-        id: "U5-11",
-        unit: "単元⑤",
-        subtopic: "高圧ガスの廃棄（容器のくず化処分）",
-        question: "不要になった高圧ガス容器を廃棄する際の処理方法（法第56条）として、正しいものはどれか。",
+        id: "t3_q07",
+        unit: "⑤ 移動・消費・廃棄",
+        subtopic: "特定高圧ガス消費の届出",
+        q: "特定高圧ガス消費者が特定高圧ガスの消費を開始しようとするときの届出期限として正しいものはどれか。",
         choices: [
-          "容器を廃棄するときは、内部の高圧ガスを完全に抜き取ったうえで、容器をくず化し、その他容器として使用することができないように処分しなければならない。",
-          "内部の圧力が大気圧近くまで下がっていれば、ガスを抜かずにそのままスクラップ業者へ売却してよい。",
-          "容器のくず化処分は、容器内にガスを少し残した状態でガス溶断機で切断して行う。",
-          "再検査期間を過ぎた容器は、バルブを取り外すだけで、胴体部分はそのまま他の用途の圧力容器に転用できる。"
+          "事業所ごとに、消費開始の日の20日前までに、消費施設の位置・構造・設備等を記載した届書を都道府県知事（指定都市等にあっては市長等）に提出しなければならない。",
+          "消費を開始した日から20日以内に都道府県知事に届け出なければならない。",
+          "消費開始の日の30日前までに経済産業大臣の許可を受けなければならない。",
+          "販売業者からガスを購入していれば、消費者自身による届出は不要である。"
         ],
         answerIndex: 0,
-        marubatsuStatement: "高圧ガス容器を廃棄するときは、必ず内部の高圧ガスを完全に抜き取り、くず化など容器として再使用できないように処分しなければならない。",
-        marubatsuAnswer: true,
-        lawRef: "高圧ガス保安法第56条第1項・第2項",
-        keyPoint: "容器廃棄の必須手順＝「①内部ガスを完全に抜き取る → ②くず化（プレス・穴あけ等）して再使用不可にする」！",
-        explanation: "法第56条（容器の廃棄）により、容器を廃棄する者は、①容器内の高圧ガスを完全に抜き取ること（残ガスによる爆発防止）、②くず化（圧縮破砕、切断、穴あけ等）して再び高圧ガス容器として使用できないように処分することが法律で義務付けられています。"
+        oxStatement: "特定高圧ガス消費者は、事業所ごとに消費開始の日の20日前までに都道府県知事に届け出なければならない。",
+        oxAnswer: true,
+        explanation: "法第24条の2により、特定高圧ガス消費の開始届は「事業所ごと」に「消費開始の日の20日前まで」に都道府県知事へ提出します。"
       },
       {
-        id: "U5-12",
-        unit: "単元⑤",
-        subtopic: "移動・消費・廃棄の総合確認（日常点検・混載・帳簿）",
-        question: "高圧ガスの移動・消費・廃棄に関する次の記述のうち、誤っているものはどれか。",
+        id: "t3_q08",
+        unit: "⑤ 移動・消費・廃棄",
+        subtopic: "特定高圧ガス取扱主任者",
+        q: "特定高圧ガス消費者が選任する「特定高圧ガス取扱主任者」に関する記述として正しいものはどれか。",
         choices: [
-          "特定高圧ガス消費者は、消費の開始時および終了時に1日1回以上、消費施設に異常がないか点検しなければならない。",
-          "車両による移動中、容器の温度が40℃を超えないよう直射日光を遮るなどの措置を講じなければならない。",
-          "可燃性ガス（アセチレン等）と酸素の充てん容器を同一車両に積載して移動することは、法律で全面的に禁止されている。",
-          "消費施設に異常を認めたときは、直ちに消費を中止し、必要な応急措置を講じなければならない。"
+          "消費施設（事業所）ごとに所定の資格・経験を有する者のうちから特定高圧ガス取扱主任者を選任し、選任または解任したときは遅滞なく都道府県知事に届け出なければならない。",
+          "本社に1名だけ選任すれば、全国にある他の消費事業所には選任不要である。",
+          "特定高圧ガス取扱主任者を選任する日の20日前までに事前届出が必要である。",
+          "特定高圧ガス取扱主任者の選任義務は、販売事業者に課せられている。"
         ],
-        answerIndex: 2,
-        marubatsuStatement: "アセチレンなどの可燃性ガスと酸素の充てん容器は、転倒防止やバルブ損傷防止措置を講じれば同一車両に積載して移動することができる。",
-        marubatsuAnswer: true,
-        lawRef: "一般高圧ガス保安規則第49条・第55条",
-        keyPoint: "アセチレンと酸素は溶接作業等でセット使用されるため「車両での同時積載（移動）」はOK！（※容器置場での区分保管と混同しないこと）",
-        explanation: "溶接・溶断現場などへアセチレン（可燃性ガス）と酸素を一緒に運ぶことは日常的に行われており、車両による「移動」における混載自体は禁止されていません（転落・転倒・衝撃・バルブ損傷の防止措置が必須）。※特定組合せ（塩素とアセチレン等）の制限や、容器置場での区分保管と混同しないよう注意しましょう。"
+        answerIndex: 0,
+        oxStatement: "特定高圧ガス消費者は、事業所ごとに特定高圧ガス取扱主任者を選任し、選任または解任したときは遅滞なく都道府県知事に届け出なければならない。",
+        oxAnswer: true,
+        explanation: "法第28条第2項・第3項により、特定高圧ガス消費者は事業所ごとに特定高圧ガス取扱主任者を選任し、選任・解任時は「遅滞なく」届け出ます。"
+      },
+      {
+        id: "t3_q09",
+        unit: "⑤ 移動・消費・廃棄",
+        subtopic: "消費の技術上の基準",
+        q: "特定高圧ガスその他の高圧ガスの「消費の技術上の基準（法第24条の3・一般則第55条等）」として正しいものはどれか。",
+        choices: [
+          "充てん容器等のバルブは静かに開閉すること、充てん容器等は常に温度40℃以下に保つこと、可燃性ガス・毒性ガスの消費施設では通風良好にし周囲2m以内の火気を禁ずること。",
+          "残ガスを早く使い切るため、充てん容器をバーナーで直接加熱して圧力を上げること。",
+          "バルブの開閉が固い場合は、鉄製ハンマーでバルブハンドルを強く叩いて開けること。",
+          "消費設備の周囲50cm以内であれば、ストーブや裸火を使用しても差し支えない。"
+        ],
+        answerIndex: 0,
+        oxStatement: "高圧ガスの消費においては、バルブを静かに開閉し、充てん容器等を常に温度40℃以下に保たなければならない。",
+        oxAnswer: true,
+        explanation: "急激なバルブ開閉は断熱圧縮による発火や配管破損の原因となるため「静かに開閉」し、容器温度は常に「40℃以下」に保ちます。"
+      },
+      {
+        id: "t3_q10",
+        unit: "⑤ 移動・消費・廃棄",
+        subtopic: "廃棄の技術上の基準（除害）",
+        q: "高圧ガス保安法第25条に基づく「高圧ガスの廃棄の技術上の基準」として正しいものはどれか。",
+        choices: [
+          "可燃性ガスまたは毒性ガスの廃棄は、火気を取り扱う場所や引火性・発火性の物を堆積した場所を避け、通風の良い場所で少量ずつ放出するか、安全な除害措置（中和・吸収・燃焼等）を講じて行うこと。",
+          "可燃性ガスや毒性ガスであっても、屋外であれば風向きや周囲の火気に関係なく全量を一気に大気放出してよい。",
+          "高圧ガスを廃棄する際は、必ず都道府県知事の事前許可を受けなければならない。",
+          "容器内の残ガスは廃棄せず、そのまま一般の燃えないゴミとして廃棄物処理場へ出してよい。"
+        ],
+        answerIndex: 0,
+        oxStatement: "可燃性ガスまたは毒性ガスを廃棄するときは、周囲の火気を避け、通風の良い場所で少量ずつ放出し、または除害措置を講ずるなど技術上の基準に従わなければならない。",
+        oxAnswer: true,
+        explanation: "法第25条により、高圧ガスの廃棄は技術上の基準に従って安全に処理（火気厳禁・通風確保・毒性ガスの除害等）しなければなりません。"
+      },
+      {
+        id: "t3_q11",
+        unit: "⑤ 移動・消費・廃棄",
+        subtopic: "容器の廃棄（くず化）",
+        q: "使用を廃止した高圧ガス容器を廃棄する際の「くず化」に関する基準として正しいものはどれか。",
+        choices: [
+          "容器内のガスを完全に抜いた後、再び高圧ガス容器として使用できないように切断・穴あけ・圧潰等の「くず化」その他の処分をすること。",
+          "バルブを閉めたまま塗料で塗りつぶせば、くず化せずにそのままスクラップ業者へ引き渡してよい。",
+          "容器の肩部の刻印だけを削り取れば、容器本体に穴をあける必要はない。",
+          "残ガスが入ったままプレス機で圧縮してくず化すること。"
+        ],
+        answerIndex: 0,
+        oxStatement: "高圧ガス容器を廃棄するときは、内部のガスを完全に抜いたうえで、再び容器として使用できないようにくず化等の処分をしなければならない。",
+        oxAnswer: true,
+        explanation: "法第56条により、廃棄容器の不正再使用や残ガス爆発事故を防ぐため、ガス抜き後の「くず化（穴あけ・切断・圧潰等）」が義務付けられています。"
+      },
+      {
+        id: "t3_q12",
+        unit: "⑤ 移動・消費・廃棄",
+        subtopic: "特定高圧ガス消費者の変更・廃止",
+        q: "特定高圧ガス消費者の「変更届・承継届・廃止届」に関する記述として正しいものはどれか。",
+        choices: [
+          "消費施設の位置・構造等の変更（軽微な変更を除く）はあらかじめ届け出、地位の承継および消費の廃止は遅滞なく届け出なければならない。",
+          "特定高圧ガス消費者は、一度開始届を出せば、その後の設備変更や廃止について一切届出は不要である。",
+          "消費の廃止は、廃止する日の20日前までに届け出なければならない。",
+          "特定高圧ガス消費者は、従業者に対する保安教育を行う義務がない。"
+        ],
+        answerIndex: 0,
+        oxStatement: "特定高圧ガス消費者が特定高圧ガスの消費を廃止したときは、遅滞なくその旨を都道府県知事に届け出なければならない。",
+        oxAnswer: true,
+        explanation: "特定高圧ガス消費者の開始は「20日前まで」、設備変更は「あらかじめ」、承継・廃止は「遅滞なく」届出です。"
       },
 
-      // ===================================================================
-      // 単元⑥：容器・附属品（12問）
-      // ===================================================================
+      // --- ⑥ 容器・附属品（12問） ---
       {
-        id: "U6-01",
-        unit: "単元⑥",
-        subtopic: "容器再検査期間（溶接容器・継目なし容器・超低温容器）",
-        question: "平成元年4月以降に製造された一般的な高圧ガス容器の「容器再検査期間」に関する記述として、正しいものはどれか。",
+        id: "t3_q13",
+        unit: "⑥ 容器・附属品",
+        subtopic: "容器の刻印記号",
+        q: "高圧ガス容器の肩部等に打刻される「刻印」の記号と意味の組み合わせとして正しいものはどれか。",
         choices: [
-          "溶接容器（内容積500L未満・一般用）および超低温容器は、製造後の経過年数が20年未満のものは5年、20年以上のものは2年である。",
-          "継目なし容器は、製造後の経過年数にかかわらずすべて10年ごとに容器再検査を受けなければならない。",
-          "溶接容器は、製造後の経過年数にかかわらず一律に5年ごとに容器再検査を受けなければならない。",
-          "一般複合容器（FRP容器）は、製造後20年未満は5年、20年以上は2年ごとに容器再検査を受ける。"
+          "V：容器の内容積（リットル）、W：容器の質量（キログラム、バルブ等を含まない）、TP：耐圧試験圧力（MPa）、FP：最高充てん圧力（MPa）",
+          "V：最高充てん圧力、W：耐圧試験圧力、TP：容器の質量、FP：容器の内容積",
+          "V：製造年、W：再検査期限、TP：ガスの種類、FP：容器の塗色",
+          "V：容器の直径、W：容器の高さ、TP：肉厚、FP：所有者コード"
         ],
         answerIndex: 0,
-        marubatsuStatement: "一般的な溶接容器（内容積500L未満）および超低温容器の容器再検査期間は、製造後20年未満は5年、20年以上は2年である。",
-        marubatsuAnswer: true,
-        lawRef: "高圧ガス保安法第48条／容器保安規則第24条",
-        keyPoint: "再検査期間の鉄則：\n・継目なし容器 ＝ ずっと「5年」\n・溶接容器・超低温容器・ろう付容器 ＝ 20年未満「5年」／ 20年以上「2年」\n・一般複合容器 ＝「3年」",
-        explanation: "容器保安規則第24条に定める主要な容器再検査期間（平成元年4月以降製造）は次の通りです。\n①溶接容器（一般）・超低温容器・ろう付容器：経過年数20年未満＝5年、20年以上＝2年\n②継目なし容器：経過年数にかかわらず＝5年\n③一般複合容器：3年"
+        oxStatement: "容器の刻印において、「TP」は耐圧試験圧力（MPa）、「FP」は最高充てん圧力（MPa）を表す。",
+        oxAnswer: true,
+        explanation: "V（Volume：内容積）、W（Weight：容器質量）、TP（Test Pressure：耐圧試験圧力）、FP（Filling Pressure：最高充てん圧力）は必出の刻印記号です。"
       },
       {
-        id: "U6-02",
-        unit: "単元⑥",
-        subtopic: "容器検査・容器再検査（検査実施機関・不合格容器処分）",
-        question: "容器検査および容器再検査に関する記述として、誤っているものはどれか。",
+        id: "t3_q14",
+        unit: "⑥ 容器・附属品",
+        subtopic: "容器再検査の有効期間",
+        q: "容器保安規則に定める「容器再検査」の有効期間（検査周期）の組み合わせとして正しいものはどれか。",
         choices: [
-          "容器再検査は、経済産業大臣、高圧ガス保安協会、指定容器検査機関のほか、都道府県知事の登録を受けた「容器検査所」で行うことができる。",
-          "容器再検査に合格しなかった容器は、再使用を防ぐため、遅滞なく刻印を削り取ったうえでくず化等の処分をしなければならない。",
-          "容器再検査期間を経過した容器であっても、外観にサビや傷がなければ、1回に限りそのまま高圧ガスを充てんすることができる。",
-          "容器を製造または輸入した者は、容器検査に合格し刻印等を受けたものでなければ、その容器を譲渡し、または引き渡してはならない。"
-        ],
-        answerIndex: 2,
-        marubatsuStatement: "容器再検査に不合格となった容器は、再使用を防止するため刻印を削り取ったうえでくず化などの処分をしなければならない。",
-        marubatsuAnswer: true,
-        lawRef: "高圧ガス保安法第44条・第48条・第49条・第56条第3項",
-        keyPoint: "再検査期間経過容器は「充てん禁止」！再検査不合格容器は「刻印を削り取る＋くず化処分」！",
-        explanation: "法第48条により、容器再検査期間を経過した容器には高圧ガスを充てんしてはなりません。また、法第56条第3項により、容器再検査に不合格となった容器は、誤って再使用されるのを防ぐため遅滞なく刻印を削り取り、くず化処分しなければなりません。"
-      },
-      {
-        id: "U6-03",
-        unit: "単元⑥",
-        subtopic: "附属品検査・附属品再検査（バルブ・安全弁等の検査）",
-        question: "容器に装着するバルブ・安全弁等の「附属品検査」および「附属品再検査」に関する記述として、正しいものはどれか。",
-        choices: [
-          "容器に装着する附属品は、附属品検査に合格し、所定の刻印を受けたものでなければ容器に装着してはならない。",
-          "附属品再検査は、装着されている容器の容器再検査とは無関係に、すべてのバルブについて一律10年ごとに受けなければならない。",
-          "附属品検査に合格したバルブには刻印は不要であり、メーカーの納品書があれば容器へ装着できる。",
-          "附属品再検査に不合格となったバルブは、パッキンのみを交換すれば再検査を受けずにそのまま容器へ再装着してよい。"
+          "溶接容器等（内容積500L未満）：製造後の経過年数20年未満は5年、20年以上は2年 ／ 継目なし容器：5年 ／ 一般複合容器（FRP容器等）：3年",
+          "溶接容器等：経過年数にかかわらず一律10年 ／ 継目なし容器：2年 ／ 一般複合容器：5年",
+          "溶接容器等：20年未満は2年、20年以上は5年 ／ 継目なし容器：3年 ／ 一般複合容器：1年",
+          "すべての高圧ガス容器は、種類や経過年数にかかわらず一律3年である。"
         ],
         answerIndex: 0,
-        marubatsuStatement: "高圧ガス容器に装着するバルブや安全弁などの附属品は、附属品検査に合格し刻印を受けたものでなければ装着してはならない。",
-        marubatsuAnswer: true,
-        lawRef: "高圧ガス保安法第49条の2・第49条の4／容器保安規則第27条",
-        keyPoint: "容器だけでなくバルブ・安全弁も「附属品検査合格＋刻印」が必須！附属品再検査は原則「容器再検査を受けるとき（または2年ごと等）」に実施。",
-        explanation: "法第49条の2・第49条の4により、容器に装着する附属品（バルブ・安全弁・緊急遮断装置等）も附属品検査に合格し刻印されたものでなければ装着できません。また、附属品再検査は原則として「その附属品が装着されている容器が容器再検査を受けるとき」に実施されます。"
+        oxStatement: "溶接容器（内容積500L未満）の容器再検査期間は、製造後20年未満のものは5年、20年以上のものは2年である。",
+        oxAnswer: true,
+        explanation: "容器再検査期間は、溶接容器等（20年未満：5年／20年以上：2年）、継目なし容器（5年）、一般複合容器（3年）です。"
       },
       {
-        id: "U6-04",
-        unit: "単元⑥",
-        subtopic: "刻印・自主検査刻印等の方式（記号・TP・FP・V・W）",
-        question: "容器検査に合格した容器に打刻される「刻印」の記号と項目の組合せとして、誤っているものはどれか。",
+        id: "t3_q15",
+        unit: "⑥ 容器・附属品",
+        subtopic: "附属品（バルブ）再検査",
+        q: "容器に装置される「附属品（バルブ等）」の附属品再検査の期間に関する記述として正しいものはどれか。",
         choices: [
-          "内容積（単位：リットル）：記号「V」",
-          "容器の質量（附属品・キャップを除いた本体質量、単位：キログラム）：記号「W」",
-          "耐圧試験圧力（単位：メガパスカル）：記号「TP」",
-          "最高充てん圧力（単位：キロパスカル）：記号「FP」"
-        ],
-        answerIndex: 3,
-        marubatsuStatement: "容器の刻印において、内容積は「V」、容器の質量は「W」、耐圧試験圧力は「TP」、最高充てん圧力（圧縮ガス）は「FP」（単位：MPa）で表される。",
-        marubatsuAnswer: true,
-        lawRef: "高圧ガス保安法第45条／容器保安規則第8条",
-        keyPoint: "刻印記号の覚え方：V（Volume＝内容積 L）、W（Weight＝質量 kg）、TP（Test Pressure＝耐圧試験圧力 MPa）、FP（Filling Pressure＝最高充てん圧力 MPa）。圧力の単位はすべてMPa！",
-        explanation: "容器保安規則第8条に定める刻印項目では、①内容積＝「V」（L）、②容器質量（附属品等除く）＝「W」（kg）、③耐圧試験圧力＝「TP」（MPa）、④最高充てん圧力（圧縮ガスの場合）＝「FP」（MPa）と規定されています。圧力の単位はkPaではなくすべてメガパスカル（MPa）です。"
-      },
-      {
-        id: "U6-05",
-        unit: "単元⑥",
-        subtopic: "刻印の打刻場所・票紙貼付・再検査年月の打刻",
-        question: "容器の刻印および再検査合格時の刻印の方式に関する記述として、正しいものはどれか。",
-        choices: [
-          "刻印は、原則として容器の肩部その他の見やすい箇所に明瞭に打刻する（肉厚が薄い容器等は票紙の貼付け方式も認められる）。",
-          "刻印は、腐食を防ぐため容器の底面の内側に打刻しなければならない。",
-          "容器再検査に合格したときは、前回の再検査年月の刻印を削り取って消去し、最新の年月のみを残す。",
-          "刻印のない容器であっても、販売業者が自ら水圧試験を実施すれば、知事の許可なく高圧ガスを充てんできる。"
+          "溶接容器等に装置されている附属品の再検査期間は、その附属品が装置されている容器の再検査期間（20年未満は5年、20年以上は2年等）と同じ期間（次の容器再検査を受ける時まで）とされている。",
+          "附属品は一度容器検査に合格すれば、廃却するまで再検査を受ける必要は一切ない。",
+          "すべての附属品は、容器の種類にかかわらず6か月ごとに取り外して再検査を受けなければならない。",
+          "附属品再検査に合格した附属品には、刻印や標章を付す必要はない。"
         ],
         answerIndex: 0,
-        marubatsuStatement: "容器の刻印は原則として容器の肩部など見やすい箇所に打刻するが、肉厚が薄い超低温容器や複合容器では票紙の貼付け方式が認められている。",
-        marubatsuAnswer: true,
-        lawRef: "容器保安規則第8条・第26条",
-        keyPoint: "刻印場所は「容器の肩部」！肉薄容器・複合容器は「票紙（ひょうし）貼付」！再検査合格時は過去の刻印を消さずに右側へ追記打刻する。",
-        explanation: "刻印は点検や充てん時にすぐ確認できるよう、原則として容器の「肩部」などの見やすい箇所に打刻します。肉厚が薄く打刻すると強度を損なうおそれがある容器（超低温容器・一般複合容器等）では、金属箔などの票紙を貼付する方式が採用されます。また、再検査合格時は過去の刻印を削らずに右側に追記します。"
+        oxStatement: "溶接容器等に装置されている附属品は、原則としてその容器の容器再検査期間に合わせて附属品再検査を受けなければならない。",
+        oxAnswer: true,
+        explanation: "容器保安規則第27条により、容器に装置された附属品は容器の再検査時期に合わせて再検査を受けます（容器に装置されていない附属品は原則2年等）。"
       },
       {
-        id: "U6-06",
-        unit: "単元⑥",
-        subtopic: "容器の表示（塗色区分7色）",
-        question: "容器保安規則第10条に定められた容器の「塗色区分」の組合せとして、誤っているものはどれか。",
+        id: "t3_q16",
+        unit: "⑥ 容器・附属品",
+        subtopic: "容器の塗色（基本3色）",
+        q: "容器保安規則第10条に定められた容器の塗色（外面の表面積の2分の1以上）の組み合わせとして正しいものはどれか。",
         choices: [
-          "酸素ガス：黒色",
-          "水素ガス：赤色",
-          "液化アンモニア：白色",
-          "液化塩素：褐色"
-        ],
-        answerIndex: 3,
-        marubatsuStatement: "容器の塗色区分において、酸素は黒色、水素は赤色、液化アンモニアは白色、液化塩素は黄色、アセチレンは褐色、液化炭酸ガスは緑色、その他はねずみ色である。",
-        marubatsuAnswer: true,
-        lawRef: "高圧ガス保安法第46条／容器保安規則第10条",
-        keyPoint: "容器塗色7色の完全暗記：\n①酸素＝黒色\n②水素＝赤色\n③液化アンモニア＝白色\n④液化塩素＝黄色\n⑤アセチレン＝褐色\n⑥液化炭酸ガス＝緑色\n⑦その他（窒素・アルゴン等）＝ねずみ色",
-        explanation: "容器保安規則第10条の塗色7色は最頻出テーマです。液化塩素は「黄色」、アセチレンは「褐色（ちゃいろ）」です。誤って逆にするひっかけ問題が非常に多く出題されるため正確に覚えましょう。"
-      },
-      {
-        id: "U6-07",
-        unit: "単元⑥",
-        subtopic: "容器の表示（塗色面積・適用除外容器）",
-        question: "容器の塗色基準および塗色義務の例外規定に関する記述として、誤っているものはどれか。",
-        choices: [
-          "容器の塗色は、原則として容器の外面の表面積の2分の1以上について行わなければならない。",
-          "液化石油ガス（LPガス）を充てんする容器は、原則のねずみ色に限らず任意の塗色とすることができる。",
-          "ステンレス鋼製・アルミニウム合金製などの耐食性容器や、断熱材で被覆された超低温容器は塗色を省略できる。",
-          "医療用酸素容器であっても、医療機関で使用するものはすべて白色に塗色しなければならない。"
-        ],
-        answerIndex: 3,
-        marubatsuStatement: "医療用の酸素ガス容器であっても、酸素を充てんする容器の塗色は原則として「黒色」であり、外面の表面積の2分の1以上を塗色する。",
-        marubatsuAnswer: true,
-        lawRef: "容器保安規則第10条第1項",
-        keyPoint: "日本の高圧ガス保安法では医療用であっても「酸素＝黒色」！塗色面積は「外面の表面積の2分の1以上」。LPガスやステンレス製等は塗色例外。",
-        explanation: "塗色は原則として容器の「外面の表面積の2分の1以上」を規定色で塗ります。医療用酸素ボンベも高圧ガス保安法上は「黒色」です（海外規格の白・緑と混同しないこと）。なお、LPガス容器、超低温容器（断熱材被覆）、ステンレス・アルミ・FRP製等の耐食容器は塗色規定の除外対象です。"
-      },
-      {
-        id: "U6-08",
-        unit: "単元⑥",
-        subtopic: "容器の表示（ガス名・「燃」「毒」・所有者表示）",
-        question: "容器の外面に表示しなければならない事項（容器保安規則第10条）として、誤っているものはどれか。",
-        choices: [
-          "充てんすべきガスの名称を明示すること。",
-          "可燃性ガスにあっては「燃」、毒性ガスにあっては「毒」の文字を明示すること。",
-          "容器の所有者の氏名または名称、住所および電話番号を明示すること。",
-          "液化アンモニアは毒性ガスであるため「毒」の文字のみを表示すればよく、「燃」の文字は表示してはならない。"
-        ],
-        answerIndex: 3,
-        marubatsuStatement: "可燃性ガスと毒性の両方の性質を持つ液化アンモニアの容器には、「燃」および「毒」の両方の文字を表示しなければならない。",
-        marubatsuAnswer: true,
-        lawRef: "容器保安規則第10条第1項第2号〜第4号",
-        keyPoint: "外面表示の4要素：①塗色、②ガス名、③性質表示（「燃」「毒」）、④所有者の氏名（名称）・住所・電話番号！アンモニアは「燃」と「毒」の両方を表示！",
-        explanation: "容器の外面には①塗色、②ガス名称、③性質表示（可燃性ガスは「燃」、毒性ガスは「毒」）、④容器所有者の氏名（名称）・住所・電話番号を表示します。アンモニアは可燃性と毒性の両方を持つため、「燃」と「毒」の両方を明示します。"
-      },
-      {
-        id: "U6-09",
-        unit: "単元⑥",
-        subtopic: "充てんの制限（過充てん禁止・充てん前点検）",
-        question: "高圧ガスを容器に充てんする際の制限および保安基準（法第48条）に関する記述として、誤っているものはどれか。",
-        choices: [
-          "刻印または自主検査刻印がされていない容器には、原則として高圧ガスを充てんしてはならない。",
-          "液化ガスを容器に充てんするときは、温度上昇による液膨張・破裂を防ぐため、法令で定める質量を超えて充てんしてはならない。",
-          "容器に著しい腐食、割れ、すじ、しわ等の異常が認められる場合は、容器再検査期間内であっても充てんしてはならない。",
-          "検査済みの附属品が装着されていない容器であっても、ガス漏れがなければそのまま最高充てん圧力まで充てんできる。"
-        ],
-        answerIndex: 3,
-        marubatsuStatement: "液化ガスを容器に充てんするときは、温度上昇による液膨張・破裂を防ぐため、定められた質量を超えて過充てんしてはならない。",
-        marubatsuAnswer: true,
-        lawRef: "高圧ガス保安法第48条第1項・第4項",
-        keyPoint: "充てん禁止対象：①刻印なし、②再検査期間経過、③塗色・表示不備、④検査済み附属品未装着、⑤外観異常、⑥液化ガスの過充てん（質量超過）！",
-        explanation: "法第48条により、①刻印等のない容器、②再検査期間経過容器、③塗色・表示が基準に適合しない容器、④検査済みの附属品が装着されていない容器、⑤著しい腐食や割れ等の異常がある容器には充てんできません。また、液化ガスは液体膨張による容器破裂を防ぐため質量制限（過充てん禁止）が厳格に定められています。"
-      },
-      {
-        id: "U6-10",
-        unit: "単元⑥",
-        subtopic: "容器の取扱い（40℃以下・転倒防止・粗暴取扱い禁止）",
-        question: "充てん容器等の取扱いに関する基準として、誤っているものはどれか。",
-        choices: [
-          "充てん容器等は、常に温度40℃以下に保ち、直射日光や暖房器具の熱を受けないようにする。",
-          "内容積5リットルを超える充てん容器等（配管に接続されたものを除く）を保管・使用する際は、転落・転倒およびバルブの損傷を防止する措置を講じる。",
-          "充てん容器等を運搬する際は、転落・転倒させたり、衝撃を与えたりする粗暴な取扱いをしてはならない。",
-          "充てん容器と残ガス容器は、同じ容器置場内であれば混合して無造作に並べて保管してよい。"
-        ],
-        answerIndex: 3,
-        marubatsuStatement: "内容積5リットルを超える充てん容器等（配管接続中のものを除く）は、チェーンやロープ等で転落・転倒およびバルブ損傷を防止する措置を講じなければならない。",
-        marubatsuAnswer: true,
-        lawRef: "一般高圧ガス保安規則第18条・第60条",
-        keyPoint: "容器取扱いの基本：①温度常に40℃以下、②内容積5L超の容器は転倒・バルブ損傷防止措置、③粗暴取扱い禁止、④充てん容器と残ガス容器は区分して置く！",
-        explanation: "充てん容器等の取扱いでは、①温度を常に40℃以下に保つこと、②内容積5Lを超える容器（配管接続中を除く）には転倒・バルブ損傷防止措置（チェーン固定・キャップ装着等）を講じること、③衝撃を与える粗暴な取扱いをしないこと、④充てん容器と残ガス容器はそれぞれ区分して置くことが義務付けられています。"
-      },
-      {
-        id: "U6-11",
-        unit: "単元⑥",
-        subtopic: "容器の所有者変更表示・滅失喪失届",
-        question: "容器の所有者の変更または容器の滅失・喪失に関する手続きとして、正しいものはどれか。",
-        choices: [
-          "容器の所有者は、その所有する容器が滅失し、または喪失（盗難・紛失）したときは、遅滞なくその旨を都道府県知事に届け出なければならない。",
-          "容器を他人に譲渡したときは、旧所有者の氏名・住所・電話番号の表示をそのまま消さずに残しておかなければならない。",
-          "高圧ガス容器が紛失した場合でも、内部に残ガスが入っていなければ都道府県知事への届出は不要である。",
-          "容器の所有者が変更になったときは、新所有者は次の容器再検査を受ける時期まで表示の変更を行わなくてよい。"
+          "酸素：黒色、水素：赤色、液化アンモニア：白色",
+          "酸素：赤色、水素：黒色、液化アンモニア：黄色",
+          "酸素：緑色、水素：白色、液化アンモニア：褐色",
+          "酸素：白色、水素：緑色、液化アンモニア：黒色"
         ],
         answerIndex: 0,
-        marubatsuStatement: "容器の所有者は、所有する容器が滅失または喪失（盗難・紛失）したときは、遅滞なく都道府県知事に届け出なければならない。",
-        marubatsuAnswer: true,
-        lawRef: "高圧ガス保安法第46条第2項／容器保安規則第11条",
-        keyPoint: "所有者変更時は「遅滞なく表示を変更」、容器の滅失・喪失（盗難・紛失）時は「遅滞なく都道府県知事へ届出」！",
-        explanation: "容器の所有者が変更になったときは、新所有者は遅滞なく容器の所有者表示（氏名・住所・電話番号）を変更しなければなりません。また、容器が滅失し、または盗難・紛失により喪失したときは、所有者は遅滞なく都道府県知事に届け出る義務があります。"
+        oxStatement: "容器保安規則第10条により、酸素の容器は黒色、水素の容器は赤色、液化アンモニアの容器は白色に塗色（表面積の2分の1以上）しなければならない。",
+        oxAnswer: true,
+        explanation: "酸素＝黒、水素＝赤、液化アンモニア＝白は最も頻出の基本3色です。"
       },
       {
-        id: "U6-12",
-        unit: "単元⑥",
-        subtopic: "容器・附属品の重要論点総点検",
-        question: "容器および附属品に関する次の記述のうち、正しいものはどれか。",
+        id: "t3_q17",
+        unit: "⑥ 容器・附属品",
+        subtopic: "容器の塗色（残り4色）",
+        q: "容器保安規則第10条に定められた容器の塗色（残りの4種類）の組み合わせとして正しいものはどれか。",
         choices: [
-          "液化炭酸ガス（二酸化炭素）を充てんする容器の塗色は緑色である。",
-          "継目なし容器の容器再検査期間は、製造後20年以上経過すると2年ごとに短縮される。",
-          "容器の刻印において、耐圧試験圧力は記号「FP」で表される。",
-          "容器再検査に不合格となった容器は、刻印を残したままスクラップ業者へ引き渡さなければならない。"
+          "液化塩素：黄色、アセチレン：褐色（ちゃいろ）、液化炭酸ガス（二酸化炭素）：緑色、その他の高圧ガス（窒素・アルゴン・LPガス等）：ねずみ色",
+          "液化塩素：緑色、アセチレン：黄色、液化炭酸ガス：褐色、その他の高圧ガス：白色",
+          "液化塩素：褐色、アセチレン：ねずみ色、液化炭酸ガス：黄色、その他の高圧ガス：緑色",
+          "液化塩素：ねずみ色、アセチレン：赤色、液化炭酸ガス：黒色、その他の高圧ガス：黄色"
         ],
         answerIndex: 0,
-        marubatsuStatement: "液化炭酸ガス（二酸化炭素）を充てんする容器の塗色は「緑色」であり、継目なし容器の容器再検査期間は経過年数にかかわらず「5年」である。",
-        marubatsuAnswer: true,
-        lawRef: "容器保安規則第8条・第10条・第24条・第26条",
-        keyPoint: "総点検：炭酸ガス＝緑色／継目なし容器＝ずっと5年（20年以上でも5年）／耐圧試験圧力＝TP／再検査不合格＝刻印削り取り＋くず化！",
-        explanation: "液化炭酸ガス容器の塗色は緑色です。なお、継目なし容器の再検査期間は経過年数にかかわらず5年（20年以上で2年になるのは溶接容器・超低温容器等）、耐圧試験圧力はTP（FPは最高充てん圧力）、不合格容器は刻印を削ってくず化が正解です。"
+        oxStatement: "液化塩素の容器は黄色、アセチレンの容器は褐色、液化炭酸ガスの容器は緑色、窒素・アルゴン・LPガス等のその他の高圧ガス容器はねずみ色である。",
+        oxAnswer: true,
+        explanation: "塩素＝黄、アセチレン＝褐、炭酸ガス＝緑、その他（窒素・アルゴン・LPガス等）＝ねずみ色で全7色コンプリートです。"
+      },
+      {
+        id: "t3_q18",
+        unit: "⑥ 容器・附属品",
+        subtopic: "容器の外面明示事項",
+        q: "容器保安規則第10条に定められた「容器の外面に明示すべき事項」として正しいものはどれか。",
+        choices: [
+          "充てんすべき高圧ガスの名称、可燃性ガスにあっては「燃」、毒性ガスにあっては「毒」の文字、および容器の所有者の氏名・名称、住所・電話番号を明示すること。",
+          "容器の購入価格および製造工場の従業員数を明示すること。",
+          "可燃性ガスには「火」、毒性ガスには「危」の文字を明示すること。",
+          "塗色が規定通りであれば、ガスの名称や「燃」「毒」の文字を明示する必要はない。"
+        ],
+        answerIndex: 0,
+        oxStatement: "容器の外面には、充てんすべき高圧ガスの名称のほか、可燃性ガスには「燃」、毒性ガスには「毒」の文字を明示しなければならない。",
+        oxAnswer: true,
+        explanation: "外面明示事項は①充てんすべきガスの名称、②可燃性ガス「燃」・毒性ガス「毒」の表示、③所有者の氏名（名称）・住所・電話番号です。"
+      },
+      {
+        id: "t3_q19",
+        unit: "⑥ 容器・附属品",
+        subtopic: "再検査不合格容器の処分",
+        q: "容器再検査に合格しなかった容器（不合格容器）に対して所有者がとらなければならない措置として正しいものはどれか。",
+        choices: [
+          "遅滞なく、その容器をくず化し、その他高圧ガス容器として使用することができないように処分しなければならない。",
+          "最高充てん圧力を半分に下げれば、そのまま再使用することができる。",
+          "不活性ガス（窒素など）専用容器に塗り替えれば再使用できる。",
+          "不合格となった日から1年間は予備容器として保管・使用してよい。"
+        ],
+        answerIndex: 0,
+        oxStatement: "容器再検査に合格しなかった容器は、遅滞なくくず化その他高圧ガス容器として使用できないように処分しなければならない。",
+        oxAnswer: true,
+        explanation: "法第56条により、再検査不合格容器は遅滞なくくず化等の処分を行う義務があります。"
+      },
+      {
+        id: "t3_q20",
+        unit: "⑥ 容器・附属品",
+        subtopic: "充てんの禁止要件",
+        q: "高圧ガスを容器に充てんすることができる法定要件（法第48条）として誤っているものはどれか。",
+        choices: [
+          "再検査の有効期間を1か月以内であれば経過していても、外見に異常がなければ充てんできる。",
+          "容器検査に合格し、刻印または自主検査刻印等がなされていること。",
+          "容器再検査の有効期間内であること（再検査が必要な容器の場合）。",
+          "容器の外面に使用上支障のある腐食、割れ、すじ、しわ等がないこと、および適合するバルブ等の附属品が装置されていること。"
+        ],
+        answerIndex: 0,
+        oxStatement: "容器再検査の有効期間を過ぎた容器には、たとえ1日であっても高圧ガスを充てんしてはならない。",
+        oxAnswer: true,
+        explanation: "法第48条により、再検査期間を経過した容器への充てんは厳禁です（1日でも経過していれば充てん不可）。"
+      },
+      {
+        id: "t3_q21",
+        unit: "⑥ 容器・附属品",
+        subtopic: "充てん量の基準",
+        q: "高圧ガスを容器に充てんする際の「充てん量の基準」に関する記述として正しいものはどれか。",
+        choices: [
+          "圧縮ガスは35℃においてその容器の最高充てん圧力（FP）以下となるように充てんし、液化ガスは容器の内容積（V）をガスごとの充てん定数（C）で除した質量（W＝V/C）以下となるように充てんすること。",
+          "圧縮ガス・液化ガスともに、容器の満水容量の100%まで隙間なく充てんすること。",
+          "液化ガスは35℃において圧力計が最高充てん圧力を超えていても、重さを量らなくてよい。",
+          "圧縮ガスは0℃において最高充てん圧力以下であれば、35℃で圧力が超えてもよい。"
+        ],
+        answerIndex: 0,
+        oxStatement: "液化ガスを容器に充てんするときは、温度上昇による液膨張・破裂を防ぐため、法令で定める充てん定数Cを用いた最大充てん質量（W＝V/C）以下で充てんしなければならない。",
+        oxAnswer: true,
+        explanation: "圧縮ガスは「35℃で最高充てん圧力（FP）以下」、液化ガスは気相空間を残すため「W＝V/C 以下の質量基準」で充てんします。"
+      },
+      {
+        id: "t3_q22",
+        unit: "⑥ 容器・附属品",
+        subtopic: "容器の取扱い・保護キャップ",
+        q: "高圧ガス容器の取扱いおよびバルブ保護キャップの装着に関する基準として正しいものはどれか。",
+        choices: [
+          "容器の移動・保管等でバルブの損傷を防止する必要があるときは、原則としてバルブ保護キャップを装着し、容器を投げたり転がしたりして衝撃を与えないこと。",
+          "キャップの着脱が面倒なため、運搬時以外は常にキャップを廃棄しておくこと。",
+          "空になった残ガス容器は内部に圧力がないため、バルブを開放したまま保管すること。",
+          "容器を移動する際は、バルブハンドルを持って引きずって運ぶこと。"
+        ],
+        answerIndex: 0,
+        oxStatement: "残ガス容器であっても内部には残圧があり空気や水分の逆流を防ぐ必要があるため、使用後は必ずバルブを確実に閉止し、キャップを装着する。",
+        oxAnswer: true,
+        explanation: "残ガス容器もバルブ確実閉止・キャップ装着・転倒防止・充てん容器との区分保管が必須です。"
+      },
+      {
+        id: "t3_q23",
+        unit: "⑥ 容器・附属品",
+        subtopic: "安全弁の構造・毒性ガス特例",
+        q: "容器の附属品として装着される「安全弁（破裂板・溶栓・ばね式安全弁）」に関する記述として正しいものはどれか。",
+        choices: [
+          "容器内の圧力が異常上昇した際に作動して容器の破裂を防止する安全装置であり、液化塩素や液化アンモニア等の毒性ガス容器には原則として安全弁を設けない（または所定の基準による）などガスの性質に応じた構造とされている。",
+          "すべての毒性ガス容器には、周囲にガスを素早く逃がすため大型のばね式安全弁を必ず取り付けなければならない。",
+          "安全弁が作動してガスが噴き出した場合は、ハンマーで叩いて穴を塞げばそのまま再使用できる。",
+          "溶栓は周囲温度が0℃以下になると溶けて作動する安全装置である。"
+        ],
+        answerIndex: 0,
+        oxStatement: "毒性ガス（塩素・アンモニア等）の容器は、安全弁が作動すると有毒ガスが周囲に噴出して極めて危険であるため、原則として安全弁を設けない構造とされている。",
+        oxAnswer: true,
+        explanation: "可燃性ガスや空気・酸素容器等には安全弁（溶栓は火災時の約100℃前後で溶融、破裂板は異常圧力で破裂）を設けますが、毒性ガス容器は漏えい防止優先のため安全弁を設けません。"
+      },
+      {
+        id: "t3_q24",
+        unit: "⑥ 容器・附属品",
+        subtopic: "容器の記号番号と授受管理",
+        q: "容器保安規則に基づく「容器の記号及び番号」および「充てん容器等の授受」に関する記述として正しいものはどれか。",
+        choices: [
+          "販売事業者は、容器の記号・番号等により充てん容器等の授受の状況を帳簿に記録・管理し、誰にどの容器を引き渡したかを追跡できるようにしなければならない。",
+          "容器の記号・番号は製造時にのみ使用し、販売業者での管理は一切不要である。",
+          "他社所有の容器であっても、無断で自社のガスを充てんして販売してよい。",
+          "容器の記号・番号が錆びて読めなくなった場合は、販売業者が自由に新しい番号を刻印してよい。"
+        ],
+        answerIndex: 0,
+        oxStatement: "販売事業者は、容器の記号・番号、充てんガスの種類・数量、引渡先・引渡し年月日等を帳簿に記載して容器の所在を管理しなければならない。",
+        oxAnswer: true,
+        explanation: "容器の記号・番号によるトレーサビリティ管理は、事故防止・再検査期限管理・盗難紛失把握のために極めて重要です。"
       },
 
-      // ===================================================================
-      // 単元⑦：危険時の措置・事故届・立入検査（12問）
-      // ===================================================================
+      // --- ⑦ 危険時の措置・事故届・立入検査（12問） ---
       {
-        id: "U7-01",
-        unit: "単元⑦",
-        subtopic: "危険時の措置（所有者・占有者の応急措置義務）",
-        question: "高圧ガス施設や充てん容器等が危険な状態となったとき（法第36条第1項）、所有者または占有者が直ちに講じなければならない応急措置として、誤っているものはどれか。",
+        id: "t3_q25",
+        unit: "⑦ 危険時の措置・事故届・立入検査",
+        subtopic: "危険時の通報義務（何人も）",
+        q: "高圧ガス保安法第36条に定める「危険時の措置および通報義務」に関する記述として正しいものはどれか。",
         choices: [
-          "作業を直ちに中止し、ガスの流出を遮断して、施設内の高圧ガスを安全な場所へ移す（または安全に大気中へ放出する）こと。",
-          "付近の火気の使用を直ちに禁止し、周囲にいる者に対して避難するよう警告すること。",
-          "可燃性ガスが漏えいしたときは、外部への拡散を防ぐためすべての窓や換気口を完全に密閉して立ち去ること。",
-          "高圧ガスが漏えいしたときは、除害措置や消火設備の作動など災害の発生を防止するための措置を講じること。"
-        ],
-        answerIndex: 2,
-        marubatsuStatement: "高圧ガス施設や充てん容器等が危険な状態になったときは、所有者・占有者は直ちに作業中止、ガス遮断、火気禁止、避難警告、安全な場所への移動等の応急措置を講じなければならない。",
-        marubatsuAnswer: true,
-        lawRef: "高圧ガス保安法第36条第1項／一般高圧ガス保安規則第82条",
-        keyPoint: "危険時の応急措置（所有者・占有者）：①作業中止・ガス遮断、②火気使用禁止、③付近の者への避難警告、④安全な場所への移動・放出・除害！",
-        explanation: "法第36条第1項により、施設や充てん容器等が危険な状態になったときは、所有者・占有者は直ちに作業の中止、ガス遮断、火気禁止、避難警告、安全な場所への移動・除害などの応急措置を講じなければなりません。可燃性ガス漏えい時に密閉すると爆発濃度に達するため厳禁です。"
-      },
-      {
-        id: "U7-02",
-        unit: "単元⑦",
-        subtopic: "危険時の措置（発見者「何人も」の通報義務と通報先）",
-        question: "高圧ガス施設や充てん容器等が危険な状態になったときの「通報義務（法第36条第2項）」に関する記述として、正しいものはどれか。",
-        choices: [
-          "危険な状態を発見した者は、何人も、直ちにその旨を都道府県知事または警察官、消防吏員（消防団員）もしくは海上保安官に通報しなければならない。",
-          "危険時の通報義務があるのは、高圧ガス販売主任者または保安統括者に限られ、通行人などの一般市民には通報義務がない。",
-          "危険な状態が発生したときは、まず高圧ガス保安協会に書面で報告し、その後3日以内に都道府県知事に通報する。",
-          "警察官や消防吏員に通報した場合であっても、別途必ず経済産業大臣に直接電話で通報しなければならない。"
+          "高圧ガスの製造施設・貯蔵所・販売所・消費施設や充てん容器等が危険な状態になったときは、その所有者または占有者は直ちに災害防止のための応急措置を講じなければならず、また、その事態を発見した「何人も」直ちに都道府県知事または警察官・消防吏員（消防職員）・海上保安官に通報しなければならない。",
+          "危険な状態を発見した場合、通報義務があるのは販売主任者免状の所持者だけであり、一般の通行人には通報義務がない。",
+          "危険時の通報は、事態が発生してから7日以内に書面で経済産業大臣へ郵送すればよい。",
+          "所有者または占有者は、消防署が到着するまで一切の応急措置を行ってはならない。"
         ],
         answerIndex: 0,
-        marubatsuStatement: "高圧ガス施設や容器が危険な状態になったことを発見した者は、事業者の従業員に限らず「何人も（誰でも）」直ちに都道府県知事または警察官・消防吏員・海上保安官に通報しなければならない。",
-        marubatsuAnswer: true,
-        lawRef: "高圧ガス保安法第36条第2項",
-        keyPoint: "危険時の通報義務：\n・義務者：「発見した者は何人も（誰でも）」\n・通報先：「都道府県知事」または「警察官・消防吏員（消防団員）・海上保安官」",
-        explanation: "法第36条第2項により、危険な状態を発見した者は「何人も（誰でも）」、直ちにその旨を「都道府県知事」または「警察官、消防吏員もしくは消防団員、海上保安官」に通報する義務があります。通報義務者が事業関係者に限定されない点が重要です。"
+        oxStatement: "高圧ガスによる災害発生の危険な状態を発見した者は、「何人も（誰でも）」直ちに都道府県知事または警察官・消防吏員・海上保安官に通報しなければならない。",
+        oxAnswer: true,
+        explanation: "法第36条第2項の危険時通報義務は「何人も（発見したすべての人）」に課せられており、通報先は「都道府県知事、警察官、消防吏員、海上保安官」です。"
       },
       {
-        id: "U7-03",
-        unit: "単元⑦",
-        subtopic: "危険時の措置（周囲の者への協力要請権限）",
-        question: "危険時の応急措置（法第36条第3項）における「周囲の者への協力要請」に関する記述として、正しいものはどれか。",
+        id: "t3_q26",
+        unit: "⑦ 危険時の措置・事故届・立入検査",
+        subtopic: "危険時の応急措置",
+        q: "高圧ガスの漏えい等により災害発生の危険があるときに、所有者または占有者がとるべき応急措置（一般則等）として適切なものはどれか。",
         choices: [
-          "応急措置を講じるため緊急の必要があるときは、高圧ガス施設の周囲にいる者に対し、応急措置に協力することを求めることができる。",
-          "周囲の一般市民に対して応急措置の協力を求めることは、二次災害防止のため法律で一切禁止されている。",
-          "周囲の者に協力を求めるには、あらかじめ都道府県知事の書面による承認を得なければならない。",
-          "協力要請ができるのは、警察官または消防吏員が現場に到着した後に限られる。"
+          "作業の停止、周囲の火気使用の禁止、関係者以外の立入禁止・避難誘導、バルブの閉止・除害措置・通報など、災害の発生・拡大を防止するための措置を直ちに講ずること。",
+          "漏えいした可燃性ガスを散らすため、近くで大型の非防爆型扇風機やエンジン発電機を全開で稼働させること。",
+          "被害が拡大しないよう、外部の警察や消防には一切連絡せず社内だけで秘密裏に処理すること。",
+          "漏えい箇所を特定するため、ライターの火を近づけて確認すること。"
         ],
         answerIndex: 0,
-        marubatsuStatement: "高圧ガスの危険時に応急措置を講じるため緊急の必要があるときは、周囲にいる者に対して災害防止のための応急措置への協力を求めることができる。",
-        marubatsuAnswer: true,
-        lawRef: "高圧ガス保安法第36条第3項",
-        keyPoint: "緊急の必要があるときは「周囲にいる者に対して応急措置への協力を求めることができる」（法第36条第3項）。",
-        explanation: "法第36条第3項では、災害発生防止の応急措置を講じるため緊急の必要があるときに、周囲の者に対してその応急措置に協力することを求めることができると規定しています。"
+        oxStatement: "高圧ガスの漏えい等の危険時には、火気使用の禁止、立入禁止措置、バルブ閉止や除害措置等の応急措置を直ちに講じなければならない。",
+        oxAnswer: true,
+        explanation: "火気厳禁・着火源遮断（電気スイッチ操作も火花の原因となるため注意）・避難・立入禁止・通報が応急措置の基本です。"
       },
       {
-        id: "U7-04",
-        unit: "単元⑦",
-        subtopic: "事故届（災害・盗難・紛失時の届出義務）",
-        question: "高圧ガス保安法第63条に基づく「事故届」に関する記述として、正しいものはどれか。",
+        id: "t3_q27",
+        unit: "⑦ 危険時の措置・事故届・立入検査",
+        subtopic: "事故届（災害＋盗難・紛失）",
+        q: "高圧ガス保安法第63条に規定する「事故届」の届出義務者、対象事由および届出先の組み合わせとして正しいものはどれか。",
         choices: [
-          "所有しまたは占有する高圧ガスについて災害が発生したとき、または高圧ガス・容器を喪失しもしくは盗まれたときは、遅滞なくその旨を都道府県知事または警察官に届け出なければならない。",
-          "高圧ガスによる災害が発生したときは、被害額が100万円以上の場合に限り、発生から7日以内に都道府県知事に届け出る。",
-          "充てん容器が盗難にあった場合は、警察官に盗難届を出せば足り、高圧ガス保安法上の事故届は不要である。",
-          "事故届の提出先は、常に経済産業大臣および最寄りの消防署長である。"
+          "所有者または占有者が、①その所有・占有する高圧ガスについて災害が発生したとき、または②その所有・占有する高圧ガスもしくは容器を喪失し、もしくは盗まれたときに、遅滞なく都道府県知事または警察官に届け出ること。",
+          "事故を発見した通行人が、1か月以内に経済産業大臣へ届け出ること。",
+          "災害が発生した場合のみ届出が必要であり、高圧ガス容器を盗難・紛失した場合は届出不要である。",
+          "所有者または占有者が、高圧ガス保安協会にのみ口頭で報告すること。"
         ],
         answerIndex: 0,
-        marubatsuStatement: "所有・占有する高圧ガスについて災害が発生したとき、または高圧ガスや容器を喪失（紛失）・盗難されたときは、遅滞なく都道府県知事または警察官に届け出なければならない。",
-        marubatsuAnswer: true,
-        lawRef: "高圧ガス保安法第63条第1項",
-        keyPoint: "事故届（法第63条）：\n・対象事由：「①災害発生時」＋「②高圧ガス・容器の盗難・紛失（喪失）時」\n・届出先：「都道府県知事または警察官」（遅滞なく届出）",
-        explanation: "法第63条（事故届）により、高圧ガス事業者や容器の所有者・占有者は、①所有・占有する高圧ガスについて災害が発生したとき、②所有・占有する高圧ガスまたは容器を喪失（紛失）し、または盗まれたときは、「遅滞なく」その旨を「都道府県知事または警察官」に届け出なければなりません。"
+        oxStatement: "高圧ガスの所有者または占有者は、その所有・占有する高圧ガスや容器を喪失し、または盗まれたときも、遅滞なく都道府県知事または警察官に事故届を出さなければならない。",
+        oxAnswer: true,
+        explanation: "法第63条の事故届は「所有者・占有者」が、「災害発生時」だけでなく「高圧ガスまたは容器の喪失・盗難時」にも、遅滞なく「都道府県知事または警察官」へ届け出ます。"
       },
       {
-        id: "U7-05",
-        unit: "単元⑦",
-        subtopic: "事故届（危険時の通報先と事故届の届出先の比較）",
-        question: "「危険時の通報（法第36条）」と「事故届（法第63条）」の提出・通報先の違いに関する記述として、正しいものはどれか。",
+        id: "t3_q28",
+        unit: "⑦ 危険時の措置・事故届・立入検査",
+        subtopic: "危険時通報と事故届の比較",
+        q: "「危険時の通報（法第36条）」と「事故届（法第63条）」の比較として正しいものはどれか。",
         choices: [
-          "危険時の通報先には「消防吏員・海上保安官」が含まれるが、事故届の届出先は「都道府県知事または警察官」である。",
-          "危険時の通報先は「都道府県知事のみ」であり、事故届の届出先は「消防吏員のみ」である。",
-          "危険時の通報も事故届も、どちらも「経済産業大臣のみ」に行う。",
-          "危険時の通報は事後の書面提出が原則であり、事故届は電話連絡のみで完了する。"
+          "危険時の通報は「発見した何人も」が「直ちに」「都道府県知事・警察官・消防吏員・海上保安官」へ行い、事故届は「所有者・占有者」が「遅滞なく」「都道府県知事・警察官」へ行う。",
+          "危険時の通報と事故届はまったく同じ制度であり、どちらも所有者のみが消防署へ届け出る。",
+          "危険時の通報は消防吏員への通報が含まれないが、事故届には消防吏員への届出が含まれる。",
+          "事故届は「何人も」に義務付けられており、危険時の通報は「所有者」のみに義務付けられている。"
         ],
         answerIndex: 0,
-        marubatsuStatement: "事故届の届出先は「都道府県知事または警察官」であり、消防吏員や海上保安官は含まれていない。",
-        marubatsuAnswer: true,
-        lawRef: "高圧ガス保安法第36条第2項・第63条第1項",
-        keyPoint: "超重要比較：\n・危険時の通報（法第36条）＝ 都道府県知事・警察官・消防吏員・海上保安官\n・事故届（法第63条）＝ 都道府県知事・警察官（※消防吏員・海上保安官は含まれない！）",
-        explanation: "危険時の通報（法第36条）は緊急出動・消火救助が必要なため「都道府県知事・警察官・消防吏員（消防団員）・海上保安官」へ通報します。一方、事故届（法第63条）は災害報告や盗難・紛失捜査のための届出であるため「都道府県知事または警察官」に届け出ます。"
+        oxStatement: "危険時の通報先には「消防吏員・海上保安官」が含まれるが、法第63条の事故届の届出先は「都道府県知事または警察官」である。",
+        oxAnswer: true,
+        explanation: "【試験最頻出比較】危険時通報＝何人も／直ちに／知事・警察官・消防吏員・海上保安官。事故届＝所有者・占有者／遅滞なく／知事・警察官（災害＋盗難紛失）。"
       },
       {
-        id: "U7-06",
-        unit: "単元⑦",
-        subtopic: "事故届（災害発生時の現場保存義務）",
-        question: "高圧ガスによる災害が発生した際の「現場保存の原則（法第64条）」に関する記述として、正しいものはどれか。",
+        id: "t3_q29",
+        unit: "⑦ 危険時の措置・事故届・立入検査",
+        subtopic: "現場保存（現状変更の禁止）",
+        q: "高圧ガス保安法第64条に規定する「事故発生時の現状変更の禁止（現場保存義務）」に関する記述として正しいものはどれか。",
         choices: [
-          "災害が発生したときは、交通の確保や災害拡大防止のためやむを得ない場合を除き、経済産業大臣・都道府県知事または警察官の指示なく現場の現状を変更してはならない。",
-          "災害が発生したときは、営業再開を早めるため、事業者の判断で直ちに破損設備を撤去して清掃しなければならない。",
-          "現場保存の義務は、死者が発生した重大事故の場合にのみ適用され、設備破損のみの事故には適用されない。",
-          "火災の延焼を防ぐため緊急にガス容器を移動させる場合であっても、事前に都道府県知事の書面許可がなければ容器に触れてはならない。"
+          "何人も、高圧ガスによる災害が発生したときは、交通の確保その他公共の利益のためやむを得ない場合または人命救助・危険防止のため必要な場合を除き、都道府県知事または警察官の指示なくその現状を変更してはならない。",
+          "事故が発生したら、営業を早期に再開するため、所有者自身の判断で直ちに破損設備をすべて撤去・清掃しなければならない。",
+          "現状変更の禁止は火災事故にのみ適用され、ガス爆発や容器破裂事故には適用されない。",
+          "現場保存義務は事故を起こした事業者の従業員にのみ適用され、第三者には適用されない。"
         ],
         answerIndex: 0,
-        marubatsuStatement: "高圧ガスによる災害が発生したときは、交通の確保や災害拡大防止のためやむを得ない場合を除き、知事や警察官の指示なく現場の現状を変更してはならない。",
-        marubatsuAnswer: true,
-        lawRef: "高圧ガス保安法第64条",
-        keyPoint: "現場保存の原則（法第64条）：原則として指示なく現状変更禁止！例外は「交通の確保その他公共の利益のためやむを得ない場合」「災害の拡大防止・応急措置のため必要な場合」。",
-        explanation: "法第64条により、高圧ガスによる災害が発生したときは、原因究明を妨げないよう、原則として経済産業大臣・都道府県知事・警察官の指示なく現場の現状を変更してはなりません。ただし、人命救助・延焼防止などの災害拡大防止や交通確保のためやむを得ない場合は例外として現状変更が認められます。"
+        oxStatement: "高圧ガスによる災害が発生したときは、人命救助や危険防止等のやむを得ない場合を除き、知事または警察官の指示なく現場の現状を変更してはならない。",
+        oxAnswer: true,
+        explanation: "法第64条により、事故原因の正確な究明のため「何人も」知事または警察官の指示なく現状変更をしてはなりません。"
       },
       {
-        id: "U7-07",
-        unit: "単元⑦",
-        subtopic: "報告の徴収（業務・財産状況の報告義務）",
-        question: "経済産業大臣または都道府県知事が行う「報告の徴収（法第61条）」に関する記述として、正しいものはどれか。",
+        id: "t3_q30",
+        unit: "⑦ 危険時の措置・事故届・立入検査",
+        subtopic: "事業停止・緊急措置命令",
+        q: "高圧ガス保安法第38条・第39条に規定する都道府県知事による「事業の停止・施設の使用停止・緊急措置命令」に関する記述として正しいものはどれか。",
         choices: [
-          "経済産業大臣または都道府県知事は、公共の安全の維持または災害の発生の防止のため必要があると認めるときは、販売業者や容器所有者等に業務・財産の状況について報告をさせることができる。",
-          "報告の徴収を行うことができるのは経済産業大臣に限られ、都道府県知事には報告を求める権限がない。",
-          "報告を求められた販売業者は、営業上の秘密が含まれる場合、一切の報告を拒否することができる。",
-          "報告の徴収の対象は第一種製造者に限定されており、販売業者や特定高圧ガス消費者は対象外である。"
+          "都道府県知事は、販売事業者が技術上の基準や保安主任者選任等の規定に違反したとき、または災害発生の急迫した危険がある場合において緊急の必要があるときは、事業の停止や設備の使用停止・移転・廃棄等を命ずることができる。",
+          "都道府県知事には販売事業の停止を命ずる権限はなく、裁判所の判決が確定するまで一切の行政処分ができない。",
+          "緊急措置命令は第一種製造者にのみ適用され、高圧ガス販売事業者には適用されない。",
+          "使用停止命令を受けた設備であっても、販売主任者の判断で使用を継続できる。"
         ],
         answerIndex: 0,
-        marubatsuStatement: "経済産業大臣または都道府県知事は、公共の安全維持や災害発生防止のため必要があるときは、販売業者や特定高圧ガス消費者・容器所有者等に業務や財産の状況を報告させることができる。",
-        marubatsuAnswer: true,
-        lawRef: "高圧ガス保安法第61条第1項",
-        keyPoint: "報告の徴収（法第61条）：「経済産業大臣または都道府県知事」が「公共の安全維持・災害防止」のため、販売業者・消費者・容器所有者等に業務や財産の状況を報告させることができる。",
-        explanation: "法第61条により、経済産業大臣または都道府県知事は、公共の安全維持または災害発生防止のため必要があると認めるときは、製造者、貯蔵所所有者、販売業者、特定高圧ガス消費者、容器所有者などに対し、業務または財産の状況について報告を求めることができます。"
+        oxStatement: "都道府県知事は、災害発生の急迫した危険がある場合において緊急の必要があるときは、販売事業者に対し高圧ガスの廃棄その他応急措置を命ずることができる。",
+        oxAnswer: true,
+        explanation: "法第38条（許可取消・事業停止）および法第39条（緊急措置命令：使用停止・廃棄・移転等）により、知事の強力な監督権限が定められています。"
       },
       {
-        id: "U7-08",
-        unit: "単元⑦",
-        subtopic: "立入検査（質問・無償収去・身分証提示・犯罪捜査との区別）",
-        question: "経済産業大臣または都道府県知事の職員が行う「立入検査（法第62条）」に関する記述として、誤っているものはどれか。",
+        id: "t3_q31",
+        unit: "⑦ 危険時の措置・事故届・立入検査",
+        subtopic: "立入検査の対象・権限",
+        q: "高圧ガス保安法第62条に規定する経済産業大臣または都道府県知事による「立入検査」の対象および権限として正しいものはどれか。",
         choices: [
-          "当該職員は、販売所・容器置場等に立ち入り、帳簿・書類・施設・容器を検査し、関係者に質問することができる。",
-          "当該職員は、試験のため必要な最小限度の量に限り、高圧ガスを無償で収去（持ち帰り）することができる。",
-          "立入検査を行う職員は、その身分を示す証明書を携帯し、関係者に提示しなければならない。",
-          "立入検査は犯罪捜査のために認められた権限であるため、裁判所の令状がなければ販売所へ立ち入ることができない。"
-        ],
-        answerIndex: 3,
-        marubatsuStatement: "立入検査を行う職員は、身分を示す証明書を携帯し関係者に提示しなければならず、この権限は犯罪捜査のために認められたものと解釈してはならない。",
-        marubatsuAnswer: true,
-        lawRef: "高圧ガス保安法第62条第1項・第5項・第6項",
-        keyPoint: "立入検査の4大要点：①立入・検査・質問＋試験に必要な最小限度の高圧ガスを「無償で収去」、②「身分証の携帯・提示」、③「犯罪捜査のために認められたものと解釈してはならない」、④正当な理由なき拒否・妨害は罰則対象！",
-        explanation: "法第62条による立入検査は行政上の災害防止・保安監督を目的とした権限であり、犯罪捜査のために認められたものと解釈してはなりません（第6項）。また、試験に必要な最小限度の量に限り「無償で収去」でき、職員には「身分証明書の携帯・提示」が義務付けられています。"
-      },
-      {
-        id: "U7-09",
-        unit: "単元⑦",
-        subtopic: "緊急措置（使用停止命令・事業停止命令・廃棄移動命令）",
-        question: "公共の安全の維持または災害の発生の防止のため緊急の必要がある場合に行われる「緊急措置（法第39条）」として、誤っているものはどれか。",
-        choices: [
-          "販売業者に対し、その販売の事業の全部または一部の停止を命ずること。",
-          "施設または容器の所有者・占有者に対し、高圧ガスの廃棄または所在場所の変更（移動）を命ずること。",
-          "高圧ガスによる災害を防止するため、施設の使用を一時禁止し、または制限すること。",
-          "販売業者の代表者に対し、都道府県知事が直接懲役刑を言い渡して身柄を拘束すること。"
-        ],
-        answerIndex: 3,
-        marubatsuStatement: "経済産業大臣または都道府県知事は、公共の安全維持や災害発生防止のため緊急の必要があるときは、施設の使用一時禁止・制限、事業の全部または一部の停止、高圧ガスの廃棄・所在場所変更を命ずることができる。",
-        marubatsuAnswer: true,
-        lawRef: "高圧ガス保安法第39条",
-        keyPoint: "緊急措置（法第39条）のメニュー：①施設の使用一時禁止・制限、②製造・販売事業の全部・一部停止命令、③高圧ガスの廃棄または所在場所の変更命令！",
-        explanation: "法第39条（緊急措置）により、経済産業大臣または都道府県知事は、公共の安全維持・災害防止のため緊急の必要があるとき、①施設の使用一時禁止・制限、②製造・販売事業の全部または一部の停止命令、③高圧ガスの廃棄または所在場所の変更（移動）命令を行うことができます。"
-      },
-      {
-        id: "U7-10",
-        unit: "単元⑦",
-        subtopic: "行政処分（許可の取消し・事業停止命令）",
-        question: "高圧ガス保安法違反に対する「許可の取消し・事業停止命令（法第38条）」に関する記述として、正しいものはどれか。",
-        choices: [
-          "第一種製造者（許可制）が法令に違反したときは許可の取消しまたは事業停止命令の対象となり、販売業者（届出制）が法令に違反したときは事業の全部または一部の停止命令の対象となる。",
-          "販売業者は許可制であるため、法令に違反したときは都道府県知事によって販売事業の許可が取り消される。",
-          "販売業者が高圧ガス保安法に基づく命令に違反しても、事故が発生していなければ事業停止命令を受けることはない。",
-          "特定高圧ガス消費者が技術上の基準に違反した場合でも、行政上の停止命令の対象外である。"
+          "その職員に、販売事業者の営業所・事務所・工場・事業場・倉庫・容器置場等に立ち入り、帳簿・書類その他の物件を検査させ、または関係者に質問させることができる。",
+          "立入検査は必ず1週間前までに書面で事前通知しなければ実施できない。",
+          "立入検査の対象は製造工場のみであり、販売所の容器置場や帳簿は対象外である。",
+          "立入検査では書類の閲覧のみが可能であり、関係者への質問や設備の検査は認められていない。"
         ],
         answerIndex: 0,
-        marubatsuStatement: "販売業者が高圧ガス保安法または同法に基づく命令・処分に違反したときは、都道府県知事は販売の事業の全部または一部の停止を命ずることができる。",
-        marubatsuAnswer: true,
-        lawRef: "高圧ガス保安法第38条第1項・第2項",
-        keyPoint: "第一種製造者（許可制）＝「許可の取消し」または「事業停止命令」／販売業者・特定高圧ガス消費者（届出制）＝「事業（消費）の全部または一部の停止命令」！",
-        explanation: "法第38条により、許可制である第一種製造者等に対しては「許可の取消し」または「事業停止命令」が、届出制である販売業者や特定高圧ガス消費者に対しては法令・処分違反時に「事業の全部または一部の停止（または消費の停止）」を命ずることができます。"
+        oxStatement: "都道府県知事は、高圧ガス保安法の施行に必要な限度において、その職員に販売事業者の営業所や容器置場に立ち入り、帳簿書類等を検査させることができる。",
+        oxAnswer: true,
+        explanation: "法第62条第1項により、営業所・容器置場等への立入り、帳簿・書類・物件の検査、関係者への質問が認められています（抜打ち検査も可能）。"
       },
       {
-        id: "U7-11",
-        unit: "単元⑦",
-        subtopic: "技術上の基準適合命令（販売方法等の改善命令）",
-        question: "販売所の施設や販売の方法が技術上の基準に適合していない場合に行われる命令に関する記述として、正しいものはどれか。",
+        id: "t3_q32",
+        unit: "⑦ 危険時の措置・事故届・立入検査",
+        subtopic: "無償収去の権限",
+        q: "立入検査を行う職員が、試験のため必要な最小限度の量に限り高圧ガスまたは容器を「収去（持ち帰り）」する場合の費用負担として正しいものはどれか。",
         choices: [
-          "都道府県知事は、販売所の施設や販売方法が技術上の基準に適合していないと認めるときは、技術上の基準に適合するよう修理・改造・移転または販売方法の改善を命ずることができる。",
-          "技術上の基準に違反していても、実際にガス漏れ事故が起きるまでは都道府県知事は改善命令を出すことができない。",
-          "改善命令を受けた販売業者は、次の定期自主検査の時期まで改善措置を先延ばしにすることができる。",
-          "販売方法に対する基準適合命令は、高圧ガス保安協会の理事長が発令する。"
+          "無償で収去することができる（事業者に対して対価を支払う必要はない）。",
+          "必ず時価の2倍の補償金を事前に支払わなければならない。",
+          "販売事業者が希望する金額で買い取らなければならない。",
+          "試験目的であっても、高圧ガスや容器を外部へ持ち出すことは一切禁止されている。"
         ],
         answerIndex: 0,
-        marubatsuStatement: "都道府県知事は、販売業者の販売方法や販売所の施設が技術上の基準に適合していないと認めるときは、基準に適合するよう修理・改造や販売方法の改善を命ずることができる。",
-        marubatsuAnswer: true,
-        lawRef: "高圧ガス保安法第20条の7／一般高圧ガス保安規則第40条",
-        keyPoint: "事故発生前であっても、技術上の基準に適合していないと認めるときは都道府県知事が「基準適合命令（修理・改造・方法改善命令）」を発令できる！",
-        explanation: "法第20条の7等により、販売所の施設や販売方法が技術上の基準に適合していないと認めるときは、事故が起きる前の予防的措置として、都道府県知事が技術上の基準に適合するよう修理・改造・移転または販売方法の改善を命ずることができます。"
+        oxStatement: "立入検査を行う職員は、試験のため必要な最小限度の量に限り、高圧ガスまたは容器を無償で収去することができる。",
+        oxAnswer: true,
+        explanation: "法第62条第1項により、試験のため必要な最小限度に限り「無償収去」が認められています。"
       },
       {
-        id: "U7-12",
-        unit: "単元⑦",
-        subtopic: "単元⑦ 総合確認（危険時・事故届・立入検査・緊急措置）",
-        question: "危険時の措置、事故届、立入検査および緊急措置に関する次の記述のうち、誤っているものはどれか。",
+        id: "t3_q33",
+        unit: "⑦ 危険時の措置・事故届・立入検査",
+        subtopic: "身分証提示と犯罪捜査との区別",
+        q: "立入検査を行う職員の「身分証明書の携帯・提示」および「犯罪捜査との関係（法第62条第5項・第6項）」に関する記述として正しいものはどれか。",
         choices: [
-          "高圧ガス容器が盗難にあったときは、遅滞なく都道府県知事または警察官に届け出なければならない。",
-          "立入検査を行う職員は、試験のため必要な最小限度の量に限り、高圧ガスを無償で収去することができる。",
-          "高圧ガス施設が危険な状態になったことを発見した通行人は、警察官または消防吏員に通報する義務がある。",
-          "立入検査の際に職員が高圧ガスを収去するときは、必ず事前に時価相当額の代金を支払わなければならない。"
+          "職員はその身分を示す証明書を携帯し、関係者に提示しなければならず、また、立入検査の権限は犯罪捜査のために認められたものと解釈してはならない。",
+          "身分証明書は携帯していれば足り、関係者から求められても提示する義務はない。",
+          "立入検査は警察の犯罪捜査と同じ権限であり、令状なしに強制捜査を行うことができる。",
+          "職員が身分証明書を携帯していない場合でも、販売事業者は立入検査を拒むことはできない。"
         ],
-        answerIndex: 3,
-        marubatsuStatement: "立入検査において試験のため必要な最小限度の高圧ガスを収去する場合は、有償買取ではなく「無償」で収去することができる。",
-        marubatsuAnswer: true,
-        lawRef: "高圧ガス保安法第36条・第39条・第62条・第63条",
-        keyPoint: "単元⑦総まとめ：\n・危険時通報＝「何人も（誰でも）」→「知事・警察・消防・海保」\n・事故届＝「災害＋盗難紛失」→「知事・警察」\n・立入検査＝「最小限度・無償収去」「身分証提示」「犯罪捜査ではない」",
-        explanation: "法第62条第1項により、立入検査を行う職員は試験のため必要な最小限度の量に限り高圧ガスを「無償で収去」できます（有償買取ではありません）。盗難時の事故届、発見者（何人も）の危険時通報義務はいずれも正しい記述です。"
+        answerIndex: 0,
+        oxStatement: "立入検査の権限は行政上の保安監督のためのものであり、犯罪捜査のために認められたものと解釈してはならない。",
+        oxAnswer: true,
+        explanation: "法第62条第5項（身分証明書の携帯・提示）および第6項（犯罪捜査との区別＝令状主義の担保）は重要な規定です。"
+      },
+      {
+        id: "t3_q34",
+        unit: "⑦ 危険時の措置・事故届・立入検査",
+        subtopic: "報告の徴収",
+        q: "高圧ガス保安法第61条に規定する「報告の徴収」に関する記述として正しいものはどれか。",
+        choices: [
+          "経済産業大臣または都道府県知事は、公共の安全の維持または災害の発生の防止のため必要があると認めるときは、販売事業者・特定高圧ガス消費者・容器所有者等に対し、その業務に関し報告をさせることができる。",
+          "報告の徴収に応じるかどうかは販売事業者の任意であり、報告しなくても罰則はない。",
+          "報告を求めることができるのは経済産業大臣のみであり、都道府県知事には権限がない。",
+          "報告は過去10年間に事故を起こした事業者にのみ求めることができる。"
+        ],
+        answerIndex: 0,
+        oxStatement: "都道府県知事は、災害発生防止のため必要があると認めるときは、販売事業者等に対しその業務に関し報告をさせることができる。",
+        oxAnswer: true,
+        explanation: "法第61条により、大臣または都道府県知事は業務に関する報告徴収を行うことができ、不報告・虚偽報告には罰則があります。"
+      },
+      {
+        id: "t3_q35",
+        unit: "⑦ 危険時の措置・事故届・立入検査",
+        subtopic: "事故・ヒヤリハット再発防止",
+        q: "高圧ガスによる事故やヒヤリハットが発生した際に、販売事業者が保安管理上とるべき再発防止措置として最も適切なものはどれか。",
+        choices: [
+          "事故・トラブルの直接原因および背景要因を調査・分析し、作業手順・設備点検基準・消費者への周知内容を見直すとともに、全従業者に対して再発防止の保安教育を実施すること。",
+          "事故を起こした担当者個人の責任のみを追及し、作業手順や保安教育計画は従来のまま変更しないこと。",
+          "同じ事故が起きないよう、販売帳簿の記載を省略して業務時間を短縮すること。",
+          "消費者への周知頻度を10年に1回に減らすこと。"
+        ],
+        answerIndex: 0,
+        oxStatement: "事故やヒヤリハットが発生した際は、原因を究明して作業基準や点検方法を見直し、従業者への保安教育に反映させることが保安管理上重要である。",
+        oxAnswer: true,
+        explanation: "PDCAサイクルに基づく原因究明・基準改定・従業者への保安教育の徹底が再発防止の基本です。"
+      },
+      {
+        id: "t3_q36",
+        unit: "⑦ 危険時の措置・事故届・立入検査",
+        subtopic: "罰則と両罰規定",
+        q: "高圧ガス保安法の罰則規定に関する記述として正しいものはどれか。",
+        choices: [
+          "無届での高圧ガス販売事業の開始、危険時における通報義務違反、事故届の不届出・虚偽届出、立入検査の拒否・妨害・忌避または虚偽陳述などには、それぞれ懲役または罰金等の罰則が科せられる。",
+          "高圧ガス保安法は行政指導のみを目的とした法律であり、違反しても罰則は一切設けられていない。",
+          "法人の代表者や従業者が業務に関して違反行為をした場合、行為者本人のみが処罰され、法人（会社）に対して罰金刑が科せられることはない（両罰規定はない）。",
+          "立入検査を拒否しても、後日謝罪文を提出すれば罰則の対象外となる。"
+        ],
+        answerIndex: 0,
+        oxStatement: "法人の代表者や従業者がその法人の業務に関して高圧ガス保安法の違反行為をしたときは、行為者を罰するほか、その法人に対しても各本条の罰金刑を科する両罰規定がある。",
+        oxAnswer: true,
+        explanation: "法第80条〜第86条により、無届販売・危険時不通報・事故届違反・立入検査拒否等には罰則が定められており、法人にも罰金刑を科す「両罰規定（法第86条）」があります。"
       }
     ];
 
-    /* =====================================================================
-       SafeStorage & 学習進捗ステート管理（localStorage + インメモリフォールバック）
-       ===================================================================== */
-    const TOOL_NAME = 'ツール③「高圧ガス販売主任者学習」';
-    const STORAGE_KEY = 'koho_gas_tool3_progress_v1';
+    /* ==========================================================================
+       3. アプリケーション状態管理
+       ========================================================================== */
+    let appState = {
+      questions: [],
+      progress: {},
+      lastStudied: "",
+      studyDates: []
+    };
 
-    function createInitialState() {
-      const records = {};
-      QUESTIONS.forEach((q) => {
-        records[q.id] = {
-          attemptCount: 0,
-          correctCount: 0,
-          consecutiveCorrect: 0,
-          lastResult: null, // 'correct' | 'wrong' | null
-          mastered: false,
-          lastAnsweredAt: null
-        };
-      });
-      return {
-        records: records,
-        logs: [],
-        streakDays: 0,
-        lastStudyDate: null,
-        lastStudyDateTime: null
+    let currentStudyMode = "choice";
+    let studyQueue = [];
+    let currentQueueIdx = 0;
+    let answeredCurrent = false;
+    let currentChoicesShuffled = [];
+    let cardFlipped = false;
+
+    function loadState() {
+      let loadedQuestions = [...DEFAULT_QUESTIONS];
+      let loadedProgress = {};
+      let lastStudied = "";
+      let studyDates = [];
+
+      const raw = SafeStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        try {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object") {
+            if (Array.isArray(parsed.customQuestions)) {
+              loadedQuestions = [...DEFAULT_QUESTIONS, ...parsed.customQuestions];
+            }
+            if (parsed.progress && typeof parsed.progress === "object") {
+              loadedProgress = parsed.progress;
+            }
+            if (parsed.lastStudied) lastStudied = parsed.lastStudied;
+            if (Array.isArray(parsed.studyDates)) studyDates = parsed.studyDates;
+          }
+        } catch (e) {}
+      }
+
+      appState = {
+        questions: loadedQuestions,
+        progress: loadedProgress,
+        lastStudied,
+        studyDates
       };
     }
 
-    let memoryFallbackState = null;
+    function saveState() {
+      const customQuestions = appState.questions.filter(
+        (q) => !DEFAULT_QUESTIONS.some((dq) => dq.id === q.id)
+      );
+      const payload = {
+        toolId: "tool3",
+        toolName: "ツール③「高圧ガス販売主任者学習」",
+        customQuestions,
+        progress: appState.progress,
+        lastStudied: appState.lastStudied,
+        studyDates: appState.studyDates
+      };
+      SafeStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+    }
 
-    const SafeStorage = {
-      getItem(key) {
-        try {
-          return window.localStorage.getItem(key);
-        } catch (e) {
-          return null;
-        }
-      },
-      setItem(key, value) {
-        try {
-          window.localStorage.setItem(key, value);
-          return true;
-        } catch (e) {
-          return false;
-        }
+    function getQProgress(qId) {
+      if (!appState.progress[qId]) {
+        appState.progress[qId] = { streak: 0, attempts: 0, wrong: 0, mastered: false };
       }
-    };
+      return appState.progress[qId];
+    }
 
-    function loadProgress() {
-      const base = createInitialState();
-      const raw = SafeStorage.getItem(STORAGE_KEY);
+    function recordAnswerResult(qId, isCorrect) {
+      const p = getQProgress(qId);
+      p.attempts += 1;
+      if (isCorrect) {
+        p.streak += 1;
+        if (p.streak >= 2) p.mastered = true;
+      } else {
+        p.streak = 0;
+        p.wrong += 1;
+        p.mastered = false;
+      }
+
+      const nowStr = formatDateTime(new Date());
+      appState.lastStudied = nowStr;
+      const dateOnly = nowStr.split(" ")[0];
+      if (!appState.studyDates.includes(dateOnly)) {
+        appState.studyDates.push(dateOnly);
+      }
+
+      saveState();
+      updateDashboardUI();
+    }
+
+    /* ==========================================================================
+       4. 「トップのダッシュボードへ戻る」双方向リンク機能
+       ========================================================================== */
+    function initTopDashboardUrlFromQuery() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const paramUrl = params.get("top") || params.get("return_to");
+        if (paramUrl && paramUrl.trim() !== "") {
+          SafeStorage.setItem(TOP_URL_KEY, paramUrl.trim());
+        }
+      } catch (e) {}
+      updateTopLinkStatusUI();
+    }
+
+    function getSavedTopDashboardUrl() {
+      return (SafeStorage.getItem(TOP_URL_KEY) || "").trim();
+    }
+
+    function updateTopLinkStatusUI() {
+      const savedUrl = getSavedTopDashboardUrl();
+      const badge = document.getElementById("top-link-status-badge");
+      const backupInput = document.getElementById("backup-top-url-input");
+      if (badge) {
+        badge.textContent = savedUrl ? "戻り先URL: 登録済み" : "戻り先URL: 未設定";
+        badge.style.color = savedUrl ? "#ffffff" : "rgba(255,255,255,0.85)";
+        badge.style.fontWeight = savedUrl ? "700" : "400";
+      }
+      if (backupInput) {
+        backupInput.value = savedUrl;
+      }
+    }
+
+    function navigateToTopDashboard() {
+      const savedUrl = getSavedTopDashboardUrl();
+      if (savedUrl) {
+        window.location.href = savedUrl;
+        return;
+      }
+      openTopUrlConfigModal();
+    }
+
+    function openTopUrlConfigModal() {
+      const input = document.getElementById("modal-top-url-input");
+      if (input) input.value = getSavedTopDashboardUrl();
+      document.getElementById("modal-top-url").classList.add("open");
+    }
+
+    function goBackHistoryFallback() {
+      closeModal("modal-top-url");
+      if (window.history.length > 1) {
+        window.history.back();
+      } else {
+        showToast("戻り先のブラウザ履歴がありません。URLを入力して保存してください");
+      }
+    }
+
+    function saveTopUrlFromModal(andNavigate) {
+      const val = (document.getElementById("modal-top-url-input")?.value || "").trim();
+      if (!val) {
+        showToast("トップダッシュボードのURLを入力してください");
+        return;
+      }
+      SafeStorage.setItem(TOP_URL_KEY, val);
+      updateTopLinkStatusUI();
+      closeModal("modal-top-url");
+      showToast("トップダッシュボードの戻り先URLを保存しました");
+      if (andNavigate) {
+        window.location.href = val;
+      }
+    }
+
+    function saveTopUrlFromBackupTab() {
+      const val = (document.getElementById("backup-top-url-input")?.value || "").trim();
+      if (!val) {
+        showToast("URLを入力してください");
+        return;
+      }
+      SafeStorage.setItem(TOP_URL_KEY, val);
+      updateTopLinkStatusUI();
+      showToast("トップダッシュボードの戻り先URLを保存しました");
+    }
+
+    function clearTopDashboardUrl() {
+      SafeStorage.removeItem(TOP_URL_KEY);
+      updateTopLinkStatusUI();
+      showToast("戻り先URLの設定を解除しました");
+    }
+
+    /* ==========================================================================
+       5. ダッシュボード描画 & フィルター構築
+       ========================================================================== */
+    function updateDashboardUI() {
+      const total = appState.questions.length;
+      let mastered = 0;
+      let attempts = 0;
+      let wrongTotal = 0;
+      let review = 0;
+
+      appState.questions.forEach((q) => {
+        const p = getQProgress(q.id);
+        if (p.mastered) mastered++;
+        attempts += p.attempts;
+        wrongTotal += p.wrong;
+        if (!p.mastered && p.wrong > 0) review++;
+      });
+
+      const rate = total > 0 ? Math.round((mastered / total) * 100) : 0;
+      const correctCount = Math.max(0, attempts - wrongTotal);
+      const accRate = attempts > 0 ? Math.round((correctCount / attempts) * 100) : 0;
+
+      document.getElementById("kpi-mastery-rate").textContent = `${rate}%`;
+      document.getElementById("kpi-mastery-count").textContent = `${mastered} / ${total}問 習得済み`;
+      document.getElementById("kpi-total-attempts").textContent = `${attempts}回`;
+      document.getElementById("kpi-accuracy-rate").textContent = `正答率 ${accRate}%（2回連続正解で習得）`;
+      document.getElementById("kpi-review-count").textContent = `${review}問`;
+      document.getElementById("kpi-streak-days").textContent = `${appState.studyDates.length}日`;
+      document.getElementById("kpi-last-studied").textContent = appState.lastStudied
+        ? `最終学習：${appState.lastStudied}`
+        : `最終学習：----/--/-- --:--`;
+
+      document.getElementById("bottom-status-text").textContent =
+        `ツール③ 習得: ${mastered} / ${total}問 (${rate}%)`;
+
+      // 単元別進捗カード
+      const units = [...new Set(appState.questions.map((q) => q.unit))];
+      const grid = document.getElementById("unit-progress-grid");
+      grid.innerHTML = "";
+
+      units.forEach((u) => {
+        const qs = appState.questions.filter((q) => q.unit === u);
+        const mCount = qs.filter((q) => getQProgress(q.id).mastered).length;
+        const uRate = qs.length > 0 ? Math.round((mCount / qs.length) * 100) : 0;
+
+        const card = document.createElement("div");
+        card.className = "unit-card";
+        card.onclick = () => startFilteredStudy(u, "ALL");
+        card.innerHTML = `
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; gap: 8px;">
+            <strong style="font-size: 13px; color: #0f172a;">${escapeHtml(u)}</strong>
+            <span style="font-size: 12px; font-weight: 700; color: #2563eb; white-space: nowrap;">${uRate}% (${mCount}/${qs.length}問)</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill ${uRate === 100 ? "emerald" : ""}" style="width: ${uRate}%;"></div>
+          </div>
+          <div style="font-size: 11px; color: #64748b; margin-top: 6px;">タップしてこの単元を演習 →</div>
+        `;
+        grid.appendChild(card);
+      });
+
+      // 小項目チップ
+      const subtopics = [...new Set(appState.questions.map((q) => q.subtopic))];
+      const chipsContainer = document.getElementById("subtopic-chips-container");
+      chipsContainer.innerHTML = "";
+      subtopics.forEach((st) => {
+        const qs = appState.questions.filter((q) => q.subtopic === st);
+        const mCount = qs.filter((q) => getQProgress(q.id).mastered).length;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "subtopic-chip";
+        btn.textContent = `${st} (${mCount}/${qs.length})`;
+        btn.onclick = () => startFilteredStudy("SUB:" + st, "ALL");
+        chipsContainer.appendChild(btn);
+      });
+
+      // セレクトボックス同期
+      const unitSelect = document.getElementById("study-unit-filter");
+      const listUnitSelect = document.getElementById("list-unit-filter");
+      const currentVal = unitSelect.value;
+
+      unitSelect.innerHTML = `<option value="ALL">すべての単元（全${total}問）</option>`;
+      listUnitSelect.innerHTML = `<option value="ALL">全単元表示</option>`;
+
+      units.forEach((u) => {
+        const opt1 = document.createElement("option");
+        opt1.value = u;
+        opt1.textContent = u;
+        unitSelect.appendChild(opt1);
+
+        const opt2 = document.createElement("option");
+        opt2.value = u;
+        opt2.textContent = u;
+        listUnitSelect.appendChild(opt2);
+      });
+
+      subtopics.forEach((st) => {
+        const opt = document.createElement("option");
+        opt.value = "SUB:" + st;
+        opt.textContent = `└ ${st}`;
+        unitSelect.appendChild(opt);
+      });
+
+      if ([...unitSelect.options].some((o) => o.value === currentVal)) {
+        unitSelect.value = currentVal;
+      }
+    }
+
+    /* ==========================================================================
+       6. 反復演習ロジック
+       ========================================================================== */
+    function startFilteredStudy(unitVal, statusVal) {
+      switchTab("study");
+      const unitSelect = document.getElementById("study-unit-filter");
+      const statusSelect = document.getElementById("study-status-filter");
+      if (unitSelect) unitSelect.value = unitVal;
+      if (statusSelect) statusSelect.value = statusVal;
+      rebuildStudyQueue(true);
+    }
+
+    function startSingleQuestionPractice(qId) {
+      const idx = appState.questions.findIndex((q) => q.id === qId);
+      if (idx === -1) return;
+      switchTab("study");
+      document.getElementById("study-unit-filter").value = "ALL";
+      document.getElementById("study-status-filter").value = "ALL";
+      studyQueue = [...appState.questions];
+      currentQueueIdx = idx;
+      answeredCurrent = false;
+      cardFlipped = false;
+      renderStudyStage();
+    }
+
+    function setStudyMode(mode) {
+      currentStudyMode = mode;
+      document.querySelectorAll(".mode-pill").forEach((b) => {
+        b.classList.toggle("active", b.dataset.mode === mode);
+      });
+      answeredCurrent = false;
+      cardFlipped = false;
+      renderStudyStage();
+    }
+
+    function rebuildStudyQueue(doShuffle = false) {
+      const unitVal = document.getElementById("study-unit-filter")?.value || "ALL";
+      const statusVal = document.getElementById("study-status-filter")?.value || "ALL";
+
+      let list = appState.questions.filter((q) => {
+        if (unitVal !== "ALL") {
+          if (unitVal.startsWith("SUB:")) {
+            if (q.subtopic !== unitVal.slice(4)) return false;
+          } else {
+            if (q.unit !== unitVal) return false;
+          }
+        }
+        const p = getQProgress(q.id);
+        if (statusVal === "UNMASTERED" && p.mastered) return false;
+        if (statusVal === "REVIEW" && (p.mastered || p.wrong === 0)) return false;
+        return true;
+      });
+
+      if (doShuffle) {
+        list = shuffleArray([...list]);
+      }
+
+      studyQueue = list;
+      currentQueueIdx = 0;
+      answeredCurrent = false;
+      cardFlipped = false;
+      renderStudyStage();
+    }
+
+    function renderStudyStage() {
+      const stage = document.getElementById("study-stage");
+      if (!stage) return;
+
+      if (studyQueue.length === 0) {
+        stage.innerHTML = `
+          <div style="text-align: center; padding: 28px 12px; color: #64748b;">
+            <p style="font-weight: 700; color: #0f172a; margin-bottom: 8px;">該当する問題がありません</p>
+            <p style="font-size: 12px; margin-bottom: 12px;">条件を「すべての単元・すべてのステータス」に戻すと全問演習できます。</p>
+            <button type="button" class="btn btn-primary btn-sm" onclick="startFilteredStudy('ALL', 'ALL')">全問表示に戻す</button>
+          </div>
+        `;
+        return;
+      }
+
+      const item = studyQueue[currentQueueIdx];
+      const prog = getQProgress(item.id);
+      const statusBadge = prog.mastered
+        ? `<span class="badge badge-mastered">習得済（連続${prog.streak}回）</span>`
+        : prog.wrong > 0
+          ? `<span class="badge badge-review">要復習（誤答${prog.wrong}回）</span>`
+          : `<span class="badge badge-blue">未習得</span>`;
+
+      if (currentStudyMode === "choice") {
+        if (!answeredCurrent) {
+          currentChoicesShuffled = shuffleArray(
+            item.choices.map((text, idx) => ({ text, isCorrect: idx === item.answerIndex }))
+          );
+        }
+
+        const choicesHtml = currentChoicesShuffled.map((c, idx) => {
+          let cls = "choice-btn";
+          if (answeredCurrent) {
+            if (c.isCorrect) cls += " correct";
+            else if (c.selectedWrong) cls += " wrong";
+          }
+          return `
+            <button type="button" class="${cls}" ${answeredCurrent ? "disabled" : ""} onclick="handleChoiceSelect(${idx})">
+              ${idx + 1}. ${escapeHtml(c.text)}
+            </button>
+          `;
+        }).join("");
+
+        stage.innerHTML = `
+          <div class="question-box">
+            <div class="q-meta">
+              <div>
+                <span class="badge badge-blue">${escapeHtml(item.unit)}</span>
+                <span class="badge badge-slate">${escapeHtml(item.subtopic)}</span>
+              </div>
+              <div>${statusBadge} <span style="color:#64748b; margin-left:6px;">(${currentQueueIdx + 1} / ${studyQueue.length})</span></div>
+            </div>
+            <p class="q-text">${escapeHtml(item.q)}</p>
+            <div>${choicesHtml}</div>
+            ${answeredCurrent ? `
+              <div class="explanation-box">
+                <strong>【解説】</strong><br />${escapeHtml(item.explanation)}
+              </div>
+              <div style="margin-top: 12px; text-align: right;">
+                <button type="button" class="btn btn-primary" onclick="nextStudyQuestion()">次の問題へ →</button>
+              </div>
+            ` : ""}
+          </div>
+        `;
+      } else if (currentStudyMode === "ox") {
+        stage.innerHTML = `
+          <div class="question-box">
+            <div class="q-meta">
+              <div>
+                <span class="badge badge-blue">${escapeHtml(item.unit)}</span>
+                <span class="badge badge-slate">${escapeHtml(item.subtopic)}</span>
+              </div>
+              <div>${statusBadge} <span style="color:#64748b; margin-left:6px;">(${currentQueueIdx + 1} / ${studyQueue.length})</span></div>
+            </div>
+            <p class="q-text">【○×判定】${escapeHtml(item.oxStatement)}</p>
+            ${!answeredCurrent ? `
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                <button type="button" class="btn btn-emerald" style="padding: 14px; font-size: 16px;" onclick="handleOxSelect(true)">○（正しい）</button>
+                <button type="button" class="btn" style="padding: 14px; font-size: 16px; border-color: #ef4444; color: #b91c1c;" onclick="handleOxSelect(false)">×（誤り）</button>
+              </div>
+            ` : `
+              <div class="explanation-box">
+                <strong>正解：${item.oxAnswer ? "○（正しい）" : "×（誤り）"}</strong><br />
+                ${escapeHtml(item.explanation)}
+              </div>
+              <div style="margin-top: 12px; text-align: right;">
+                <button type="button" class="btn btn-primary" onclick="nextStudyQuestion()">次の問題へ →</button>
+              </div>
+            `}
+          </div>
+        `;
+      } else {
+        const correctText = item.choices[item.answerIndex];
+        stage.innerHTML = `
+          <div class="question-box">
+            <div class="q-meta">
+              <div>
+                <span class="badge badge-blue">${escapeHtml(item.unit)}</span>
+                <span class="badge badge-slate">${escapeHtml(item.subtopic)}</span>
+              </div>
+              <div>${statusBadge} <span style="color:#64748b; margin-left:6px;">(${currentQueueIdx + 1} / ${studyQueue.length})</span></div>
+            </div>
+            <p class="q-text">${escapeHtml(item.q)}</p>
+            ${!cardFlipped ? `
+              <button type="button" class="btn btn-primary" style="width: 100%; padding: 12px;" onclick="flipCard()">答え・ポイントを表示する</button>
+            ` : `
+              <div class="explanation-box" style="margin-bottom: 12px;">
+                <div style="font-weight: 700; color: #047857; margin-bottom: 6px;">【正解】${escapeHtml(correctText)}</div>
+                <div>${escapeHtml(item.explanation)}</div>
+              </div>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+                <button type="button" class="btn btn-amber" onclick="handleCardSelfEval(false)">まだ（要復習）</button>
+                <button type="button" class="btn btn-emerald" onclick="handleCardSelfEval(true)">覚えた（習得カウント）</button>
+              </div>
+            `}
+          </div>
+        `;
+      }
+    }
+
+    function handleChoiceSelect(idx) {
+      if (answeredCurrent) return;
+      answeredCurrent = true;
+      const selected = currentChoicesShuffled[idx];
+      if (!selected.isCorrect) selected.selectedWrong = true;
+      const item = studyQueue[currentQueueIdx];
+      recordAnswerResult(item.id, selected.isCorrect);
+      renderStudyStage();
+    }
+
+    function handleOxSelect(userBool) {
+      if (answeredCurrent) return;
+      answeredCurrent = true;
+      const item = studyQueue[currentQueueIdx];
+      const isCorrect = userBool === item.oxAnswer;
+      recordAnswerResult(item.id, isCorrect);
+      renderStudyStage();
+    }
+
+    function flipCard() {
+      cardFlipped = true;
+      renderStudyStage();
+    }
+
+    function handleCardSelfEval(remembered) {
+      const item = studyQueue[currentQueueIdx];
+      recordAnswerResult(item.id, remembered);
+      nextStudyQuestion();
+    }
+
+    function nextStudyQuestion() {
+      currentQueueIdx = (currentQueueIdx + 1) % studyQueue.length;
+      answeredCurrent = false;
+      cardFlipped = false;
+      renderStudyStage();
+    }
+
+    /* ==========================================================================
+       7. 問題一覧・単元単位追加・バックアップ機能
+       ========================================================================== */
+    function renderQuestionList() {
+      const kw = (document.getElementById("list-search-input")?.value || "").trim().toLowerCase();
+      const unitFilter = document.getElementById("list-unit-filter")?.value || "ALL";
+      const container = document.getElementById("question-list-container");
+      const countBadge = document.getElementById("list-count-badge");
+      if (!container) return;
+
+      const filtered = appState.questions.filter((q) => {
+        if (unitFilter !== "ALL" && q.unit !== unitFilter) return false;
+        if (!kw) return true;
+        return (
+          q.unit.toLowerCase().includes(kw) ||
+          q.subtopic.toLowerCase().includes(kw) ||
+          q.q.toLowerCase().includes(kw) ||
+          q.explanation.toLowerCase().includes(kw)
+        );
+      });
+
+      if (countBadge) countBadge.textContent = `${filtered.length}問表示`;
+
+      container.innerHTML = filtered.map((q, i) => {
+        const p = getQProgress(q.id);
+        return `
+          <div style="border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; margin-bottom: 10px; background: #f8fafc;">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 6px; flex-wrap: wrap;">
+              <div>
+                <span class="badge badge-blue">${escapeHtml(q.unit)}</span>
+                <span class="badge badge-slate">${escapeHtml(q.subtopic)}</span>
+              </div>
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <span style="font-size: 11px; color: ${p.mastered ? "#059669" : "#64748b"}; font-weight: 700;">
+                  ${p.mastered ? "✔ 習得済" : `演習${p.attempts}回`}
+                </span>
+                <button type="button" class="btn btn-ghost btn-sm" style="padding: 2px 8px; min-height: 24px; font-size: 11px;" onclick="startSingleQuestionPractice('${q.id}')">演習</button>
+              </div>
+            </div>
+            <div style="font-weight: 700; font-size: 13px; margin-bottom: 6px;">Q${i + 1}. ${escapeHtml(q.q)}</div>
+            <div style="font-size: 12px; color: #047857; font-weight: 600; margin-bottom: 4px;">正解：${escapeHtml(q.choices[q.answerIndex])}</div>
+            <div style="font-size: 12px; color: #475569;">${escapeHtml(q.explanation)}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function initBatchFormRows() {
+      const container = document.getElementById("batch-forms-container");
+      if (!container) return;
+      container.innerHTML = "";
+      appendBatchFormRow();
+      appendBatchFormRow();
+    }
+
+    function appendBatchFormRow() {
+      const container = document.getElementById("batch-forms-container");
+      if (!container) return;
+      const idx = container.children.length + 1;
+      const div = document.createElement("div");
+      div.className = "batch-row";
+      div.innerHTML = `
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+          <strong style="font-size: 12px; color: #1d4ed8;">問題枠 #${idx}</strong>
+          <button type="button" class="btn btn-ghost btn-sm" style="padding: 2px 8px; min-height: 24px; font-size: 11px;" onclick="this.closest('.batch-row').remove()">削除</button>
+        </div>
+        <textarea class="form-textarea b-q" rows="2" placeholder="問題文を入力" style="margin-bottom: 6px;"></textarea>
+        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-bottom: 6px;">
+          <input type="text" class="form-input b-c1" placeholder="正解の選択肢（選択肢1）" />
+          <input type="text" class="form-input b-c2" placeholder="誤りの選択肢2" />
+          <input type="text" class="form-input b-c3" placeholder="誤りの選択肢3" />
+          <input type="text" class="form-input b-c4" placeholder="誤りの選択肢4" />
+        </div>
+        <input type="text" class="form-input b-exp" placeholder="解説を入力" />
+      `;
+      container.appendChild(div);
+    }
+
+    function saveBatchFormQuestions() {
+      const unit = document.getElementById("batch-unit-name").value.trim() || "追加単元";
+      const subtopic = document.getElementById("batch-subtopic-name").value.trim() || "追加項目";
+      const rows = document.querySelectorAll("#batch-forms-container .batch-row");
+      let count = 0;
+
+      rows.forEach((row, i) => {
+        const q = row.querySelector(".b-q").value.trim();
+        const c1 = row.querySelector(".b-c1").value.trim();
+        const c2 = row.querySelector(".b-c2").value.trim();
+        const c3 = row.querySelector(".b-c3").value.trim();
+        const c4 = row.querySelector(".b-c4").value.trim();
+        const exp = row.querySelector(".b-exp").value.trim() || "解説なし";
+
+        if (q && c1 && c2) {
+          appState.questions.push({
+            id: `t3_batch_${Date.now()}_${i}`,
+            unit,
+            subtopic,
+            q,
+            choices: [c1, c2, c3 || "該当しない", c4 || "いずれも誤り"],
+            answerIndex: 0,
+            oxStatement: q,
+            oxAnswer: true,
+            explanation: exp
+          });
+          count++;
+        }
+      });
+
+      if (count === 0) {
+        showToast("問題文および選択肢1・2を入力してください");
+        return;
+      }
+
+      saveState();
+      updateDashboardUI();
+      renderQuestionList();
+      rebuildStudyQueue();
+      initBatchFormRows();
+      showToast(`${count}問を単元「${unit}」にまとめて登録しました`);
+    }
+
+    function bulkImportFromText() {
+      const unit = document.getElementById("bulk-target-unit").value.trim() || "追加単元";
+      const raw = (document.getElementById("bulk-paste-textarea")?.value || "").trim();
       if (!raw) {
-        return memoryFallbackState || base;
+        showToast("一括登録するテキストを入力してください");
+        return;
+      }
+      const lines = raw.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+      let addedCount = 0;
+
+      lines.forEach((line, idx) => {
+        const parts = line.split("|").map((p) => p.trim());
+        if (parts.length >= 4) {
+          const [subtopic, q, c1, c2, c3, c4, ansNumRaw, explanation] = parts;
+          const ansNum = parseInt(ansNumRaw, 10);
+          const ansIdx = (ansNum >= 1 && ansNum <= 4) ? ansNum - 1 : 0;
+          if (q && c1 && c2) {
+            appState.questions.push({
+              id: `t3_bulk_${Date.now()}_${idx}`,
+              unit,
+              subtopic: subtopic || "追加項目",
+              q,
+              choices: [c1, c2, c3 || "該当しない", c4 || "いずれも誤り"],
+              answerIndex: ansIdx,
+              oxStatement: q,
+              oxAnswer: true,
+              explanation: explanation || "解説なし"
+            });
+            addedCount++;
+          }
+        }
+      });
+
+      if (addedCount === 0) {
+        showToast("書式に一致する行が見つかりませんでした（| 区切り）");
+        return;
+      }
+
+      saveState();
+      updateDashboardUI();
+      renderQuestionList();
+      rebuildStudyQueue();
+      document.getElementById("bulk-paste-textarea").value = "";
+      showToast(`${addedCount}問を一括追加しました`);
+    }
+
+    function exportProgressJson() {
+      const raw = SafeStorage.getItem(STORAGE_KEY) || JSON.stringify(appState);
+      const area = document.getElementById("backup-json-textarea");
+      area.value = raw;
+      copyText(raw);
+      showToast("進捗JSONを出力し、クリップボードにコピーしました");
+    }
+
+    function downloadProgressJson() {
+      const raw = SafeStorage.getItem(STORAGE_KEY) || JSON.stringify(appState);
+      const blob = new Blob([raw], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `koho_gas_tool3_backup_${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("JSONファイルを保存しました");
+    }
+
+    function importProgressJson(isMerge) {
+      const txt = document.getElementById("backup-json-textarea").value.trim();
+      if (!txt) {
+        showToast("JSONを貼り付けてください");
+        return;
       }
       try {
-        const parsed = JSON.parse(raw);
-        if (parsed && typeof parsed === 'object' && parsed.records) {
-          QUESTIONS.forEach((q) => {
-            if (parsed.records[q.id]) {
-              base.records[q.id] = Object.assign(base.records[q.id], parsed.records[q.id]);
-            }
-          });
+        const parsed = JSON.parse(txt);
+        if (!isMerge) {
+          SafeStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
+          loadState();
+        } else {
+          if (parsed && parsed.progress && typeof parsed.progress === "object") {
+            Object.keys(parsed.progress).forEach((k) => {
+              const inc = parsed.progress[k];
+              const cur = getQProgress(k);
+              cur.attempts = Math.max(cur.attempts, inc.attempts || 0);
+              cur.streak = Math.max(cur.streak, inc.streak || 0);
+              cur.wrong = Math.max(cur.wrong, inc.wrong || 0);
+              cur.mastered = Boolean(cur.mastered || inc.mastered);
+            });
+          }
+          if (Array.isArray(parsed.customQuestions)) {
+            parsed.customQuestions.forEach((cq) => {
+              if (!appState.questions.some((q) => q.id === cq.id)) {
+                appState.questions.push(cq);
+              }
+            });
+          }
+          saveState();
         }
-        if (Array.isArray(parsed.logs)) base.logs = parsed.logs;
-        if (typeof parsed.streakDays === 'number') base.streakDays = parsed.streakDays;
-        if (typeof parsed.lastStudyDate === 'string') base.lastStudyDate = parsed.lastStudyDate;
-        if (typeof parsed.lastStudyDateTime === 'string') base.lastStudyDateTime = parsed.lastStudyDateTime;
-        memoryFallbackState = base;
-        return base;
+        updateDashboardUI();
+        renderQuestionList();
+        rebuildStudyQueue();
+        showToast(isMerge ? "既存進捗にマージ統合しました" : "進捗データを復元しました");
       } catch (e) {
-        return memoryFallbackState || base;
+        showToast("JSONの形式が正しくありません");
       }
     }
 
-    let appState = loadProgress();
-
-    function saveProgress() {
-      memoryFallbackState = appState;
-      SafeStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+    function openResetModal() {
+      document.getElementById("modal-reset").classList.add("open");
     }
 
-    function getTodayDateStr() {
-      const d = new Date();
-      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    function executeResetProgress() {
+      SafeStorage.removeItem(STORAGE_KEY);
+      loadState();
+      updateDashboardUI();
+      renderQuestionList();
+      rebuildStudyQueue();
+      closeModal("modal-reset");
+      showToast("学習履歴をリセットしました");
     }
 
-    function getYesterdayDateStr() {
-      const d = new Date();
-      d.setDate(d.getDate() - 1);
-      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    /* ==========================================================================
+       8. 共通ユーティリティ
+       ========================================================================== */
+    function switchTab(name) {
+      ["dashboard", "study", "list", "add", "backup"].forEach((t) => {
+        document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== name);
+      });
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.tab === name);
+      });
+      if (name === "list") renderQuestionList();
     }
 
-    function formatDateTime(dateObj) {
-      const d = dateObj || new Date();
+    function copyToolUrl() {
+      copyText(window.location.href);
+      showToast("ツール③のURLをコピーしました");
+    }
+
+    function copyText(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window.__t3Toast);
+      window.__t3Toast = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function formatDateTime(d) {
       const y = d.getFullYear();
-      const m = String(d.getMonth() + 1).padStart(2, '0');
-      const day = String(d.getDate()).padStart(2, '0');
-      const hh = String(d.getHours()).padStart(2, '0');
-      const mm = String(d.getMinutes()).padStart(2, '0');
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      const hh = String(d.getHours()).padStart(2, "0");
+      const mm = String(d.getMinutes()).padStart(2, "0");
       return `${y}/${m}/${day} ${hh}:${mm}`;
     }
 
-    function recordAnswer(questionId, modeName, isCorrect, flashcardAction) {
-      const rec = appState.records[questionId];
-      const q = QUESTIONS.find((item) => item.id === questionId);
-      if (!rec || !q) return;
-
-      const nowStr = formatDateTime(new Date());
-      rec.attemptCount += 1;
-      rec.lastAnsweredAt = nowStr;
-      appState.lastStudyDateTime = nowStr;
-
-      if (flashcardAction === 'mastered') {
-        rec.correctCount += 1;
-        rec.consecutiveCorrect = Math.max(2, rec.consecutiveCorrect + 1);
-        rec.lastResult = 'correct';
-        rec.mastered = true;
-      } else if (flashcardAction === 'again') {
-        rec.consecutiveCorrect = 0;
-        rec.lastResult = 'wrong';
-        rec.mastered = false;
-      } else if (isCorrect) {
-        rec.correctCount += 1;
-        rec.consecutiveCorrect += 1;
-        rec.lastResult = 'correct';
-        if (rec.consecutiveCorrect >= 2) {
-          rec.mastered = true;
-        }
-      } else {
-        rec.consecutiveCorrect = 0;
-        rec.lastResult = 'wrong';
-        rec.mastered = false;
-      }
-
-      const today = getTodayDateStr();
-      const yesterday = getYesterdayDateStr();
-      if (appState.lastStudyDate !== today) {
-        if (appState.lastStudyDate === yesterday) {
-          appState.streakDays += 1;
-        } else {
-          appState.streakDays = 1;
-        }
-        appState.lastStudyDate = today;
-      }
-
-      appState.logs.unshift({
-        time: nowStr,
-        mode: modeName,
-        unit: q.unit,
-        subtopic: q.subtopic,
-        questionId: q.id,
-        result: isCorrect ? '正解' : '不正解'
-      });
-      if (appState.logs.length > 100) {
-        appState.logs.length = 100;
-      }
-
-      saveProgress();
-      renderDashboard();
-      renderLogs();
-    }
-
-    /* =====================================================================
-       ユーティリティ（トースト・URLコピー・シャッフル・ステータス表示）
-       ===================================================================== */
-    let toastTimer = null;
-    function showToast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.add('show');
-      if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        el.classList.remove('show');
-      }, 2800);
-    }
-
-    function copyTextToClipboard(text, successMsg) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => {
-          showToast(successMsg);
-        }).catch(() => {
-          fallbackCopy(text, successMsg);
-        });
-      } else {
-        fallbackCopy(text, successMsg);
-      }
-    }
-
-    function fallbackCopy(text, successMsg) {
-      try {
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        ta.style.position = 'fixed';
-        ta.style.left = '-9999px';
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand('copy');
-        document.body.removeChild(ta);
-        showToast(successMsg);
-      } catch (e) {
-        showToast('⚠️ コピーに失敗しました');
-      }
-    }
-
-    function shuffleArray(list) {
-      const arr = list.slice();
+    function shuffleArray(arr) {
       for (let i = arr.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
-        const tmp = arr[i];
-        arr[i] = arr[j];
-        arr[j] = tmp;
+        [arr[i], arr[j]] = [arr[j], arr[i]];
       }
       return arr;
     }
 
-    function getStatusInfo(rec) {
-      if (rec.mastered) {
-        return { label: '★ 習得済み', cls: 'st-mastered' };
-      }
-      if (rec.lastResult === 'wrong') {
-        return { label: '要復習（直近誤答）', cls: 'st-weak' };
-      }
-      if (rec.attemptCount > 0) {
-        return { label: `学習中（連続${rec.consecutiveCorrect}回）`, cls: 'st-learning' };
-      }
-      return { label: '未学習', cls: 'st-new' };
+    function escapeHtml(s) {
+      return String(s || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
     }
 
-    function getWeaknessQuestions() {
-      return QUESTIONS.filter((q) => {
-        const r = appState.records[q.id];
-        const hasWrong = (r.attemptCount - r.correctCount) > 0;
-        return r.lastResult === 'wrong' || (!r.mastered && hasWrong);
+    window.addEventListener("DOMContentLoaded", () => {
+      initTopDashboardUrlFromQuery();
+      loadState();
+      updateDashboardUI();
+      initBatchFormRows();
+      rebuildStudyQueue();
+
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
       });
-    }
-
-    /* =====================================================================
-       タブ切り替え
-       ===================================================================== */
-    function switchTab(tabKey) {
-      document.querySelectorAll('.nav-tab').forEach((btn) => {
-        btn.classList.toggle('active', btn.getAttribute('data-tab') === tabKey);
-      });
-      document.querySelectorAll('.tab-section').forEach((sec) => {
-        sec.classList.toggle('active', sec.id === `tab-${tabKey}`);
-      });
-      if (tabKey === 'dashboard') renderDashboard();
-      if (tabKey === 'weakness') initWeaknessDeck();
-      if (tabKey === 'logs') renderLogs();
-    }
-
-    /* =====================================================================
-       ダッシュボード描画
-       ===================================================================== */
-    function renderDashboard() {
-      const totalQuestions = QUESTIONS.length;
-      let masteredCount = 0;
-      let totalAttempts = 0;
-      let totalCorrect = 0;
-
-      QUESTIONS.forEach((q) => {
-        const r = appState.records[q.id];
-        if (r.mastered) masteredCount += 1;
-        totalAttempts += r.attemptCount;
-        totalCorrect += r.correctCount;
-      });
-
-      const weakList = getWeaknessQuestions();
-      const reviewNeededCount = weakList.length;
-
-      const masteryPct = Math.round((masteredCount / totalQuestions) * 100);
-      const accuracyPct = totalAttempts > 0 ? Math.round((totalCorrect / totalAttempts) * 100) : 0;
-
-      document.getElementById('kpiMasteryRate').textContent = `${masteryPct}%`;
-      document.getElementById('kpiMasteryCount').textContent = `${masteredCount} / ${totalQuestions} 問習得`;
-      document.getElementById('kpiAccuracyRate').textContent = `${accuracyPct}%`;
-      document.getElementById('kpiAccuracyCount').textContent = `正解 ${totalCorrect} / 解答 ${totalAttempts} 回`;
-      document.getElementById('kpiReviewCount').textContent = `${reviewNeededCount}問`;
-      document.getElementById('kpiStreakDays').textContent = `${appState.streakDays}日`;
-
-      const lastStudyStr = appState.lastStudyDateTime
-        ? `最終学習：${appState.lastStudyDateTime}`
-        : '最終学習：----/--/-- --:--';
-      document.getElementById('kpiLastStudy').textContent = lastStudyStr;
-      document.getElementById('badgeWeaknessCount').textContent = String(reviewNeededCount);
-
-      // 単元別進捗バーカード
-      const units = [
-        {
-          key: '単元⑤',
-          title: '単元⑤：移動・消費・廃棄（12問）',
-          desc: '車両運搬基準・警戒標・イエローカード・監視人・特定高圧ガス消費・廃棄基準'
-        },
-        {
-          key: '単元⑥',
-          title: '単元⑥：容器・附属品（12問）',
-          desc: '容器検査・再検査年数区分・附属品検査・刻印(TP/FP/V/W)・塗色7色・充てん制限・くず化'
-        },
-        {
-          key: '単元⑦',
-          title: '単元⑦：危険時の措置・事故届・立入検査（12問）',
-          desc: '危険時の応急措置・発見者通報義務・事故届(災害/盗難紛失)・現場保存・立入検査・緊急措置'
-        }
-      ];
-
-      const unitListEl = document.getElementById('unitProgressList');
-      unitListEl.innerHTML = '';
-
-      units.forEach((u) => {
-        const uQs = QUESTIONS.filter((q) => q.unit === u.key);
-        const uMastered = uQs.filter((q) => appState.records[q.id].mastered).length;
-        let uAttempts = 0;
-        let uCorrect = 0;
-        uQs.forEach((q) => {
-          uAttempts += appState.records[q.id].attemptCount;
-          uCorrect += appState.records[q.id].correctCount;
-        });
-        const uMasterPct = Math.round((uMastered / uQs.length) * 100);
-        const uAccPct = uAttempts > 0 ? Math.round((uCorrect / uAttempts) * 100) : 0;
-
-        const row = document.createElement('div');
-        row.className = 'unit-row';
-        row.innerHTML = `
-          <div class="unit-row-header">
-            <span class="unit-name">${u.title}</span>
-            <span class="unit-metrics">習得 <strong>${uMastered}/${uQs.length}問 (${uMasterPct}%)</strong> ｜ 正答率 <strong>${uAccPct}%</strong></span>
-          </div>
-          <div class="progress-track">
-            <div class="progress-fill" style="width:${uMasterPct}%;"></div>
-          </div>
-          <div class="unit-row-footer">
-            <span class="unit-desc">${u.desc}</span>
-            <button type="button" class="btn btn-primary btn-sm" data-start-unit="${u.key}">この単元を演習</button>
-          </div>
-        `;
-        unitListEl.appendChild(row);
-      });
-
-      unitListEl.querySelectorAll('[data-start-unit]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const unitKey = btn.getAttribute('data-start-unit');
-          document.getElementById('quizUnitSelect').value = unitKey;
-          initQuizDeck();
-          switchTab('quiz');
-        });
-      });
-
-      // 直近ログ5件
-      const recentEl = document.getElementById('dashRecentLogs');
-      if (!appState.logs || appState.logs.length === 0) {
-        recentEl.innerHTML = `<div class="log-item" style="color:#475569;">まだ学習履歴がありません。問題を解くと自動的に記録されます。</div>`;
-      } else {
-        recentEl.innerHTML = appState.logs.slice(0, 5).map((item) => {
-          const cls = item.result === '正解' ? 'log-ok' : 'log-ng';
-          return `
-            <div class="log-item">
-              <div>
-                <span style="color:#64748b; font-size:12px;">${item.time}</span>
-                <strong style="margin-left:6px;">[${item.mode}]</strong>
-                <span style="margin-left:4px;">${item.unit}：${item.subtopic}</span>
-              </div>
-              <span class="${cls}">${item.result}</span>
-            </div>
-          `;
-        }).join('');
-      }
-    }
-
-    /* =====================================================================
-       1. 四択演習モード
-       ===================================================================== */
-    let quizDeck = [];
-    let quizIdx = 0;
-    let quizAnswered = false;
-
-    function initQuizDeck() {
-      const unitFilter = document.getElementById('quizUnitSelect').value;
-      const doShuffle = document.getElementById('chkQuizShuffle').checked;
-      let list = unitFilter === 'ALL'
-        ? QUESTIONS.slice()
-        : QUESTIONS.filter((q) => q.unit === unitFilter);
-      if (doShuffle) {
-        list = shuffleArray(list);
-      }
-      quizDeck = list;
-      quizIdx = 0;
-      renderQuizCard();
-    }
-
-    function renderQuizCard() {
-      if (quizDeck.length === 0) return;
-      const q = quizDeck[quizIdx];
-      const rec = appState.records[q.id];
-      const st = getStatusInfo(rec);
-      quizAnswered = false;
-
-      document.getElementById('quizUnitBadge').textContent = q.unit;
-      document.getElementById('quizCounter').textContent = `問題 ${quizIdx + 1} / ${quizDeck.length}`;
-      const stEl = document.getElementById('quizStatusBadge');
-      stEl.textContent = st.label;
-      stEl.className = `badge-status ${st.cls}`;
-
-      document.getElementById('quizSubtopic').textContent = `【出題項目】${q.subtopic}`;
-      document.getElementById('quizQuestion').textContent = q.question;
-      document.getElementById('quizExplainBox').classList.remove('show');
-
-      // 選択肢を毎回ランダムシャッフル
-      const choiceItems = q.choices.map((text, idx) => ({
-        text: text,
-        isCorrect: idx === q.answerIndex
-      }));
-      const shuffledChoices = shuffleArray(choiceItems);
-
-      const choicesEl = document.getElementById('quizChoices');
-      choicesEl.innerHTML = '';
-
-      shuffledChoices.forEach((c, i) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'choice-btn';
-        btn.innerHTML = `
-          <span class="choice-num">${i + 1}</span>
-          <span>${c.text}</span>
-        `;
-        btn.addEventListener('click', () => {
-          if (quizAnswered) return;
-          quizAnswered = true;
-
-          const allBtns = choicesEl.querySelectorAll('.choice-btn');
-          allBtns.forEach((b, bIdx) => {
-            b.disabled = true;
-            if (shuffledChoices[bIdx].isCorrect) {
-              b.classList.add('correct');
-            } else if (bIdx === i && !c.isCorrect) {
-              b.classList.add('wrong');
-            }
-          });
-
-          const judgeEl = document.getElementById('quizJudgeTag');
-          if (c.isCorrect) {
-            judgeEl.textContent = '⭕ 正解！';
-            judgeEl.className = 'judge-tag ok';
-          } else {
-            judgeEl.textContent = '❌ 不正解… 根拠法令と重要ポイントを確認しよう';
-            judgeEl.className = 'judge-tag ng';
-          }
-
-          document.getElementById('quizLawRef').textContent = `根拠法令：${q.lawRef}`;
-          document.getElementById('quizKeyPoint').innerHTML = `<strong>💡 重要ポイント：</strong><br>${q.keyPoint.replace(/\n/g, '<br>')}`;
-          document.getElementById('quizExplanation').innerHTML = q.explanation.replace(/\n/g, '<br>');
-          document.getElementById('quizExplainBox').classList.add('show');
-
-          recordAnswer(q.id, '四択演習', c.isCorrect, null);
-          const updatedSt = getStatusInfo(appState.records[q.id]);
-          stEl.textContent = updatedSt.label;
-          stEl.className = `badge-status ${updatedSt.cls}`;
-        });
-        choicesEl.appendChild(btn);
-      });
-    }
-
-    function nextQuizCard() {
-      quizIdx = (quizIdx + 1) % quizDeck.length;
-      if (quizIdx === 0 && document.getElementById('chkQuizShuffle').checked) {
-        quizDeck = shuffleArray(quizDeck);
-        showToast('🔄 1周完了！シャッフルして次の周回に入ります');
-      }
-      renderQuizCard();
-    }
-
-    /* =====================================================================
-       2. 一問一答（○×）モード
-       ===================================================================== */
-    let mbDeck = [];
-    let mbIdx = 0;
-    let mbAnswered = false;
-
-    function initMbDeck() {
-      const unitFilter = document.getElementById('mbUnitSelect').value;
-      const list = unitFilter === 'ALL'
-        ? QUESTIONS.slice()
-        : QUESTIONS.filter((q) => q.unit === unitFilter);
-      mbDeck = shuffleArray(list);
-      mbIdx = 0;
-      renderMbCard();
-    }
-
-    function renderMbCard() {
-      if (mbDeck.length === 0) return;
-      const q = mbDeck[mbIdx];
-      const rec = appState.records[q.id];
-      const st = getStatusInfo(rec);
-      mbAnswered = false;
-
-      document.getElementById('mbUnitBadge').textContent = q.unit;
-      document.getElementById('mbCounter').textContent = `問題 ${mbIdx + 1} / ${mbDeck.length}`;
-      const stEl = document.getElementById('mbStatusBadge');
-      stEl.textContent = st.label;
-      stEl.className = `badge-status ${st.cls}`;
-
-      document.getElementById('mbSubtopic').textContent = `【出題項目】${q.subtopic}`;
-      document.getElementById('mbStatement').textContent = q.marubatsuStatement;
-
-      document.getElementById('btnMbTrue').disabled = false;
-      document.getElementById('btnMbFalse').disabled = false;
-      document.getElementById('mbExplainBox').classList.remove('show');
-    }
-
-    function handleMbAnswer(userVal) {
-      if (mbAnswered) return;
-      mbAnswered = true;
-      const q = mbDeck[mbIdx];
-      const isCorrect = userVal === q.marubatsuAnswer;
-
-      document.getElementById('btnMbTrue').disabled = true;
-      document.getElementById('btnMbFalse').disabled = true;
-
-      const judgeEl = document.getElementById('mbJudgeTag');
-      const ansText = q.marubatsuAnswer ? '⭕ 正しい（○）' : '❌ 誤り（×）';
-      if (isCorrect) {
-        judgeEl.textContent = `⭕ 正解！（解答：${ansText}）`;
-        judgeEl.className = 'judge-tag ok';
-      } else {
-        judgeEl.textContent = `❌ 不正解（解答：${ansText}）`;
-        judgeEl.className = 'judge-tag ng';
-      }
-
-      document.getElementById('mbLawRef').textContent = `根拠法令：${q.lawRef}`;
-      document.getElementById('mbKeyPoint').innerHTML = `<strong>💡 重要ポイント：</strong><br>${q.keyPoint.replace(/\n/g, '<br>')}`;
-      document.getElementById('mbExplanation').innerHTML = q.explanation.replace(/\n/g, '<br>');
-      document.getElementById('mbExplainBox').classList.add('show');
-
-      recordAnswer(q.id, '一問一答(○×)', isCorrect, null);
-      const updatedSt = getStatusInfo(appState.records[q.id]);
-      const stEl = document.getElementById('mbStatusBadge');
-      stEl.textContent = updatedSt.label;
-      stEl.className = `badge-status ${updatedSt.cls}`;
-    }
-
-    function nextMbCard() {
-      mbIdx = (mbIdx + 1) % mbDeck.length;
-      if (mbIdx === 0) {
-        mbDeck = shuffleArray(mbDeck);
-        showToast('🔄 一問一答1周完了！次の周回に入ります');
-      }
-      renderMbCard();
-    }
-
-    /* =====================================================================
-       3. 暗記カードモード
-       ===================================================================== */
-    let fcDeck = [];
-    let fcIdx = 0;
-
-    function initFcDeck() {
-      const filter = document.getElementById('fcUnitSelect').value;
-      if (filter === 'ALL') {
-        fcDeck = QUESTIONS.slice();
-      } else if (filter === 'UNMASTERED') {
-        const unmastered = QUESTIONS.filter((q) => !appState.records[q.id].mastered);
-        fcDeck = unmastered.length > 0 ? unmastered : QUESTIONS.slice();
-      } else {
-        fcDeck = QUESTIONS.filter((q) => q.unit === filter);
-      }
-      fcIdx = 0;
-      renderFlashcard();
-    }
-
-    function renderFlashcard() {
-      if (fcDeck.length === 0) return;
-      const q = fcDeck[fcIdx];
-      const rec = appState.records[q.id];
-      const st = getStatusInfo(rec);
-
-      document.getElementById('fcUnitBadge').textContent = q.unit;
-      document.getElementById('fcCounter').textContent = `カード ${fcIdx + 1} / ${fcDeck.length}`;
-      const stEl = document.getElementById('fcStatusBadge');
-      stEl.textContent = st.label;
-      stEl.className = `badge-status ${st.cls}`;
-
-      document.getElementById('fcSubtopic').textContent = `【暗記テーマ】${q.subtopic}`;
-      document.getElementById('fcFront').textContent = q.question;
-
-      document.getElementById('fcBackArea').classList.remove('show');
-      document.getElementById('btnFcShowBack').style.display = 'inline-flex';
-
-      document.getElementById('fcLawRef').textContent = `根拠法令：${q.lawRef}`;
-      document.getElementById('fcAnswerHead').textContent = `✅ 正解基準：${q.choices[q.answerIndex]}`;
-      document.getElementById('fcKeyPoint').innerHTML = `<strong>💡 暗記ポイント：</strong><br>${q.keyPoint.replace(/\n/g, '<br>')}`;
-      document.getElementById('fcExplanation').innerHTML = q.explanation.replace(/\n/g, '<br>');
-    }
-
-    function handleFlashcardAction(actionType) {
-      const q = fcDeck[fcIdx];
-      const isMastered = actionType === 'mastered';
-      recordAnswer(q.id, '暗記カード', isMastered, actionType);
-      showToast(isMastered ? '✅ 「覚えた（習得）」に記録しました' : '🔄 「もう一度（要復習）」に記録しました');
-      fcIdx = (fcIdx + 1) % fcDeck.length;
-      renderFlashcard();
-    }
-
-    /* =====================================================================
-       4. 弱点克服モード
-       ===================================================================== */
-    let wkDeck = [];
-    let wkIdx = 0;
-    let wkAnswered = false;
-
-    function initWeaknessDeck() {
-      const weakList = getWeaknessQuestions();
-      const container = document.getElementById('weaknessCardContainer');
-      const summaryEl = document.getElementById('weaknessSummaryText');
-
-      if (weakList.length === 0) {
-        summaryEl.textContent = '🎉 現在、要復習（誤答・未定着）の問題は0問です！';
-        container.innerHTML = `
-          <div class="empty-box">
-            <div style="font-size:32px; margin-bottom:8px;">🎉</div>
-            <div style="font-size:16px; font-weight:800; color:#0f172a; margin-bottom:6px;">現在、弱点問題はありません！</div>
-            <p style="font-size:13px; margin:0 0 14px;">四択演習や一問一答で間違えた問題があると、ここに自動的に集約されます。</p>
-            <button type="button" class="btn btn-primary btn-sm" id="btnEmptyToQuiz">四択演習へ移動する</button>
-          </div>
-        `;
-        const toQuizBtn = document.getElementById('btnEmptyToQuiz');
-        if (toQuizBtn) {
-          toQuizBtn.addEventListener('click', () => switchTab('quiz'));
-        }
-        return;
-      }
-
-      summaryEl.textContent = `🎯 要復習の弱点問題：全 ${weakList.length} 問を集中反復中`;
-      // カード構造を復元（空表示から戻った場合）
-      if (!document.getElementById('wkChoices')) {
-        container.innerHTML = `
-          <div class="q-meta">
-            <span class="badge-unit" id="wkUnitBadge">単元⑤</span>
-            <span class="q-count" id="wkCounter">問題 1 / 1</span>
-            <span class="badge-status st-weak" id="wkStatusBadge">要復習</span>
-          </div>
-          <div class="q-subtopic" id="wkSubtopic">サブトピック</div>
-          <p class="q-text" id="wkQuestion">読み込み中...</p>
-          <div class="choice-list" id="wkChoices"></div>
-          <div class="explain-box" id="wkExplainBox">
-            <div class="judge-tag ok" id="wkJudgeTag">正解！</div>
-            <div><span class="law-badge" id="wkLawRef">根拠法令</span></div>
-            <div class="keypoint-box" id="wkKeyPoint"></div>
-            <p class="explain-detail" id="wkExplanation"></p>
-            <button type="button" class="btn btn-primary btn-block" id="btnWkNext">次の弱点問題へ ➔</button>
-          </div>
-        `;
-        document.getElementById('btnWkNext').addEventListener('click', nextWeaknessCard);
-      }
-
-      wkDeck = shuffleArray(weakList);
-      wkIdx = 0;
-      renderWeaknessCard();
-    }
-
-    function renderWeaknessCard() {
-      if (wkDeck.length === 0) return;
-      const q = wkDeck[wkIdx];
-      const rec = appState.records[q.id];
-      const st = getStatusInfo(rec);
-      wkAnswered = false;
-
-      document.getElementById('wkUnitBadge').textContent = q.unit;
-      document.getElementById('wkCounter').textContent = `弱点 ${wkIdx + 1} / ${wkDeck.length}`;
-      const stEl = document.getElementById('wkStatusBadge');
-      stEl.textContent = st.label;
-      stEl.className = `badge-status ${st.cls}`;
-
-      document.getElementById('wkSubtopic').textContent = `【重点克服】${q.subtopic}`;
-      document.getElementById('wkQuestion').textContent = q.question;
-      document.getElementById('wkExplainBox').classList.remove('show');
-
-      const choiceItems = q.choices.map((text, idx) => ({
-        text: text,
-        isCorrect: idx === q.answerIndex
-      }));
-      const shuffledChoices = shuffleArray(choiceItems);
-
-      const choicesEl = document.getElementById('wkChoices');
-      choicesEl.innerHTML = '';
-
-      shuffledChoices.forEach((c, i) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'choice-btn';
-        btn.innerHTML = `
-          <span class="choice-num">${i + 1}</span>
-          <span>${c.text}</span>
-        `;
-        btn.addEventListener('click', () => {
-          if (wkAnswered) return;
-          wkAnswered = true;
-
-          const allBtns = choicesEl.querySelectorAll('.choice-btn');
-          allBtns.forEach((b, bIdx) => {
-            b.disabled = true;
-            if (shuffledChoices[bIdx].isCorrect) {
-              b.classList.add('correct');
-            } else if (bIdx === i && !c.isCorrect) {
-              b.classList.add('wrong');
-            }
-          });
-
-          const judgeEl = document.getElementById('wkJudgeTag');
-          if (c.isCorrect) {
-            judgeEl.textContent = '⭕ 正解！（2回連続正解で弱点リストから卒業します）';
-            judgeEl.className = 'judge-tag ok';
-          } else {
-            judgeEl.textContent = '❌ 不正解… もう一度ポイントを押さえよう';
-            judgeEl.className = 'judge-tag ng';
-          }
-
-          document.getElementById('wkLawRef').textContent = `根拠法令：${q.lawRef}`;
-          document.getElementById('wkKeyPoint').innerHTML = `<strong>💡 重要ポイント：</strong><br>${q.keyPoint.replace(/\n/g, '<br>')}`;
-          document.getElementById('wkExplanation').innerHTML = q.explanation.replace(/\n/g, '<br>');
-          document.getElementById('wkExplainBox').classList.add('show');
-
-          recordAnswer(q.id, '弱点克服', c.isCorrect, null);
-          const updatedSt = getStatusInfo(appState.records[q.id]);
-          stEl.textContent = updatedSt.label;
-          stEl.className = `badge-status ${updatedSt.cls}`;
-        });
-        choicesEl.appendChild(btn);
-      });
-    }
-
-    function nextWeaknessCard() {
-      wkIdx += 1;
-      if (wkIdx >= wkDeck.length) {
-        initWeaknessDeck();
-      } else {
-        renderWeaknessCard();
-      }
-    }
-
-    /* =====================================================================
-       5. 学習ログ・JSONバックアップ描画
-       ===================================================================== */
-    function renderLogs() {
-      const container = document.getElementById('fullLogList');
-      if (!appState.logs || appState.logs.length === 0) {
-        container.innerHTML = `<div class="log-item" style="color:#475569;">まだ学習履歴がありません。問題を解くと自動的に記録されます。</div>`;
-        return;
-      }
-      container.innerHTML = appState.logs.slice(0, 50).map((item) => {
-        const cls = item.result === '正解' ? 'log-ok' : 'log-ng';
-        return `
-          <div class="log-item">
-            <div>
-              <span style="color:#64748b; font-size:12px;">${item.time}</span>
-              <strong style="margin-left:6px;">[${item.mode}]</strong>
-              <span style="margin-left:4px;">${item.unit}：${item.subtopic}</span>
-            </div>
-            <span class="${cls}">${item.result}</span>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function exportJsonData() {
-      const ta = document.getElementById('jsonTextArea');
-      ta.value = JSON.stringify(appState, null, 2);
-      showToast(`📤 ${TOOL_NAME}の学習データをJSON出力しました`);
-    }
-
-    function importJsonData() {
-      const ta = document.getElementById('jsonTextArea');
-      const raw = ta.value.trim();
-      if (!raw) {
-        showToast('⚠️ 復元するJSONデータを貼り付けてください');
-        return;
-      }
-      try {
-        const parsed = JSON.parse(raw);
-        if (!parsed || typeof parsed !== 'object' || !parsed.records) {
-          throw new Error('Invalid structure');
-        }
-        const restored = createInitialState();
-        QUESTIONS.forEach((q) => {
-          if (parsed.records[q.id]) {
-            restored.records[q.id] = Object.assign(restored.records[q.id], parsed.records[q.id]);
-          }
-        });
-        if (Array.isArray(parsed.logs)) restored.logs = parsed.logs;
-        if (typeof parsed.streakDays === 'number') restored.streakDays = parsed.streakDays;
-        if (typeof parsed.lastStudyDate === 'string') restored.lastStudyDate = parsed.lastStudyDate;
-        if (typeof parsed.lastStudyDateTime === 'string') restored.lastStudyDateTime = parsed.lastStudyDateTime;
-
-        appState = restored;
-        saveProgress();
-        renderDashboard();
-        renderLogs();
-        initQuizDeck();
-        initMbDeck();
-        initFcDeck();
-        initWeaknessDeck();
-        showToast(`✅ ${TOOL_NAME}の学習進捗をJSONから復元しました`);
-      } catch (e) {
-        showToast('❌ JSONの形式が正しくありません');
-      }
-    }
-
-    /* =====================================================================
-       イベント登録・初期化
-       ===================================================================== */
-    document.addEventListener('DOMContentLoaded', () => {
-      // URLコピーボタン
-      document.getElementById('btnCopyUrl').addEventListener('click', () => {
-        copyTextToClipboard(window.location.href, `${TOOL_NAME}のURLをコピーしました`);
-      });
-
-      // タブ切替
-      document.querySelectorAll('.nav-tab').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          switchTab(btn.getAttribute('data-tab'));
-        });
-      });
-
-      // ダッシュボードクイックスタート
-      document.getElementById('btnQuickAllQuiz').addEventListener('click', () => {
-        document.getElementById('quizUnitSelect').value = 'ALL';
-        document.getElementById('chkQuizShuffle').checked = true;
-        initQuizDeck();
-        switchTab('quiz');
-      });
-      document.getElementById('btnQuickWeakness').addEventListener('click', () => {
-        switchTab('weakness');
-      });
-      document.getElementById('btnQuickMarubatsu').addEventListener('click', () => {
-        document.getElementById('mbUnitSelect').value = 'ALL';
-        initMbDeck();
-        switchTab('marubatsu');
-      });
-      document.getElementById('btnQuickFlashcard').addEventListener('click', () => {
-        document.getElementById('fcUnitSelect').value = 'ALL';
-        initFcDeck();
-        switchTab('flashcard');
-      });
-
-      // 四択演習
-      document.getElementById('btnQuizResetDeck').addEventListener('click', initQuizDeck);
-      document.getElementById('btnQuizNext').addEventListener('click', nextQuizCard);
-
-      // 一問一答（○×）
-      document.getElementById('btnMbResetDeck').addEventListener('click', initMbDeck);
-      document.getElementById('btnMbTrue').addEventListener('click', () => handleMbAnswer(true));
-      document.getElementById('btnMbFalse').addEventListener('click', () => handleMbAnswer(false));
-      document.getElementById('btnMbNext').addEventListener('click', nextMbCard);
-
-      // 暗記カード
-      document.getElementById('btnFcResetDeck').addEventListener('click', initFcDeck);
-      document.getElementById('btnFcShowBack').addEventListener('click', () => {
-        document.getElementById('btnFcShowBack').style.display = 'none';
-        document.getElementById('fcBackArea').classList.add('show');
-      });
-      document.getElementById('btnFcAgain').addEventListener('click', () => handleFlashcardAction('again'));
-      document.getElementById('btnFcMastered').addEventListener('click', () => handleFlashcardAction('mastered'));
-
-      // 弱点克服
-      document.getElementById('btnWeaknessReload').addEventListener('click', initWeaknessDeck);
-      document.getElementById('btnWkNext').addEventListener('click', nextWeaknessCard);
-
-      // ログ・JSONバックアップ
-      document.getElementById('btnExportJson').addEventListener('click', exportJsonData);
-      document.getElementById('btnCopyJson').addEventListener('click', () => {
-        const ta = document.getElementById('jsonTextArea');
-        if (!ta.value.trim()) exportJsonData();
-        copyTextToClipboard(ta.value, '📋 バックアップJSONをクリップボードにコピーしました');
-      });
-      document.getElementById('btnImportJson').addEventListener('click', importJsonData);
-
-      // リセットモーダル
-      const resetModal = document.getElementById('resetModal');
-      document.getElementById('btnOpenResetModal').addEventListener('click', () => {
-        resetModal.classList.add('show');
-      });
-      document.getElementById('btnCancelReset').addEventListener('click', () => {
-        resetModal.classList.remove('show');
-      });
-      document.getElementById('btnConfirmReset').addEventListener('click', () => {
-        appState = createInitialState();
-        saveProgress();
-        renderDashboard();
-        renderLogs();
-        initQuizDeck();
-        initMbDeck();
-        initFcDeck();
-        initWeaknessDeck();
-        resetModal.classList.remove('show');
-        showToast('🗑️ 学習進捗をリセットしました');
-      });
-
-      // 初期描画
-      renderDashboard();
-      renderLogs();
-      initQuizDeck();
-      initMbDeck();
-      initFcDeck();
-      initWeaknessDeck();
     });
   </script>
 </body>
